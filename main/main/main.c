@@ -1,9 +1,13 @@
 #include <stdio.h>
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "esp_log.h"
+#include "driver/mcpwm_prelude.h"
 
 #define SERVO_MIN_PULSEWIDTH_US 500  // Largeur d'impulsion minimale en microsecondes
 #define SERVO_MAX_PULSEWIDTH_US 2500  // Largeur d'impulsion maximale en microsecondes
-#define SERVO_MIN_DEGREE        -90   // Minimum angle
-#define SERVO_MAX_DEGREE        90    // Maximum angle
+#define SERVO_MIN_DEGREE -90 // Minimum angle
+#define SERVO_MAX_DEGREE 90 // Maximum angle
 
 // on définit les pins des servos moteurs
 #define SERVO_0_GPIO 1
@@ -15,6 +19,12 @@
 #define SERVO_6_GPIO 13
 #define SERVO_7_GPIO 14
 
+#define SERVO_TIMEBASE_RESOLUTION_HZ 1000000 // précision du timer 1MHz = 1 tick par microseconde)
+#define SERVO_TIMEBASE_PERIOD 20000 // période du signal PWM (20000 ticks = 20ms, soit 50Hz)
+
+// on définit l'I2C
+#define I2C_SDA_GPIO 33
+#define I2C_SCL_GPIO 35
 
 
 void app_main(void)
