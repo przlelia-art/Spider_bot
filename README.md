@@ -24,17 +24,17 @@ Compiler --> xtensa-esp32s2-elf-gcc
 
 Assembler --> xtensa-esp32s2-elf-as
 
-- Compatible car meme suite, sur GCC également
+- Compatible car même suite, sur GCC également
 
 Linker --> xtensa-esp32s2-elf-ld
 
-- Compatible car meme suite, sur GCC également
+- Compatible car même suite, sur GCC également
 
 Flash Programmer --> esptool.py
 
 - Outil développé directement par Espressif
 - Supporte le protocole ROM bootloader natif de l'ESP32-S2 via USB-C
-- Meme outils qui est utilisé dans Arduino IDE
+- Même outils qui est utilisé dans Arduino IDE
 
 ### Utils :
 
@@ -44,6 +44,6 @@ Flash Programmer --> esptool.py
 - idf.py flash --> envoie sur l'ESP32-S2
 - idf.py monitor --> voir les logs en temps réel
 
-les 3 en meme temps :
+les 3 en même temps :
 
 - idf.py build flash monitor
