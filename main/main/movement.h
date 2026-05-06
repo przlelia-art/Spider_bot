@@ -16,3 +16,15 @@ typedef struct {
 } SpiderFrame;
 
 #endif // MOVEMENT_H
+
+// cette fonction prend un tableau de frames et les joue dans l'ordre
+// repeat permet de rejouer la séquence plusieurs fois si besoin
+static void play_sequence(const SpiderFrame* frames, int n, int repeats)
+{
+    for (int r = 0; r < repeats; r++)
+        for (int f = 0; f < n; f++) {
+            for (int s = 0; s < 8; s++)
+                set_servo_angle(s, frames[f].angles[s]); // on bouge chaque servo
+            WAIT_MS(frames[f].duration_ms); // on attend avant la frame suivante
+        }
+}
