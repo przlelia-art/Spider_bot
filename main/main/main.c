@@ -4,6 +4,8 @@
 #include "esp_log.h"
 #include "driver/mcpwm_prelude.h"
 
+static const char *TAG = "spider_bot";
+
 #define SERVO_MIN_PULSEWIDTH_US 500  // Largeur d'impulsion minimale en microsecondes
 #define SERVO_MAX_PULSEWIDTH_US 2500  // Largeur d'impulsion maximale en microsecondes
 #define SERVO_MIN_DEGREE -90 // Minimum angle
@@ -69,8 +71,16 @@ void app_main(void)
             .gen_gpio_num = servo_gpios[i],
         };
         ESP_ERROR_CHECK(mcpwm_new_generator(oper, &generator_config, &generators[i]));
+
+        ESP_ERROR_CHECK(mcpwm_generator_set_action_on_timer_event(generators[i], MCPWM_GEN_TIMER_EVENT_ACTION(MCPWM_TIMER_DIRECTION_UP, MCPWM_TIMER_EVENT_EMPTY, MCPWM_GEN_ACTION_HIGH)));
+        ESP_ERROR_CHECK(mcpwm_generator_set_action_on_compare_event(generators[i], MCPWM_GEN_COMPARE_EVENT_ACTION(MCPWM_TIMER_DIRECTION_UP, comparators[i], MCPWM_GEN_ACTION_LOW)));
     
     }
+
+    // faire en sorte que le timer démarre
+    ESP_LOGI(TAG, "Enable and start timer");
+    ESP_ERROR_CHECK(mcpwm_timer_enable(timer));
+    ESP_ERROR_CHECK(mcpwm_timer_start_stop(timer, MCPWM_TIMER_START_NO_STOP));
 
 
 
