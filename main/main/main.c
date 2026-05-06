@@ -44,6 +44,18 @@ void app_main(void)
     };
     ESP_ERROR_CHECK(mcpwm_new_timer(&timer_config, &timer));
 
+    // création d'un tableau pour pouvoir rappeler plus facilement les pins
+    int servo_gpios[8] = {
+        SERVO_0_GPIO, SERVO_1_GPIO, SERVO_2_GPIO, SERVO_3_GPIO,
+        SERVO_4_GPIO, SERVO_5_GPIO, SERVO_6_GPIO, SERVO_7_GPIO
+    };
+    mcpwm_cmpr_handle_t comparators[8] = {};
+
+
+
+
+
+
 
     // 2. Initialiser l'I2C pour l'écran
     // 3. Faire bouger les servos
