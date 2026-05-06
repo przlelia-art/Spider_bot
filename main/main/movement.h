@@ -11,7 +11,7 @@
 
 // une "frame" c'est la position de tous les servos à un instant T
 typedef struct {
-    int      angles[8];    // angle de chacun des 8 servos
+    int      angles[4];    // angle de chacun des 4 servos
     uint32_t duration_ms;  // combien de temps on reste dans cette position
 } SpiderFrame;
 
