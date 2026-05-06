@@ -68,29 +68,29 @@ void app_main(void)
         SERVO_0_GPIO, SERVO_1_GPIO, SERVO_2_GPIO, SERVO_3_GPIO,
         SERVO_4_GPIO, SERVO_5_GPIO, SERVO_6_GPIO, SERVO_7_GPIO
     };
-    mcpwm_cmpr_handle_t comparators[8] = {}; // tableau de 8 comparators
-    mcpwm_gen_handle_t generators[8] = {}; // tableau de 8 generators
+    mcpwm_cmpr_handle_t comparators[8] = {}; // tableau de 8 comparators(= définit l'angle du servo)
+    mcpwm_gen_handle_t generators[8] = {}; // tableau de 8 generators(il envoie le signal PWM sur le pin GPIO du sevo)
 
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < 8; i++) { // répétition du code pour les 8 servos 
         mcpwm_oper_handle_t oper = NULL;
         mcpwm_operator_config_t operator_config = {
             .group_id = 0,
         };
         ESP_ERROR_CHECK(mcpwm_new_operator(&operator_config, &oper));
-        ESP_ERROR_CHECK(mcpwm_operator_connect_timer(oper, timer));
+        ESP_ERROR_CHECK(mcpwm_operator_connect_timer(oper, timer)); // création de l'operator et on le connecte au timer - lien entre le timer et le servo
 
         mcpwm_comparator_config_t comparator_config = {
             .flags.update_cmp_on_tez = true,
         };
-        ESP_ERROR_CHECK(mcpwm_new_comparator(oper, &comparator_config, &comparators[i]));
+        ESP_ERROR_CHECK(mcpwm_new_comparator(oper, &comparator_config, &comparators[i])); //création du comparator pour le servo, c'est celui qui va définir l'angle en comparant la valeur du timer avec la durée de pulse souhaitée
 
         mcpwm_generator_config_t generator_config = {
             .gen_gpio_num = servo_gpios[i],
         };
-        ESP_ERROR_CHECK(mcpwm_new_generator(oper, &generator_config, &generators[i]));
+        ESP_ERROR_CHECK(mcpwm_new_generator(oper, &generator_config, &generators[i])); // on créer le genrator sur le bon pin GPIO, c'est lui qui envoie physiquement le signal au servo
 
-        ESP_ERROR_CHECK(mcpwm_generator_set_action_on_timer_event(generators[i], MCPWM_GEN_TIMER_EVENT_ACTION(MCPWM_TIMER_DIRECTION_UP, MCPWM_TIMER_EVENT_EMPTY, MCPWM_GEN_ACTION_HIGH)));
-        ESP_ERROR_CHECK(mcpwm_generator_set_action_on_compare_event(generators[i], MCPWM_GEN_COMPARE_EVENT_ACTION(MCPWM_TIMER_DIRECTION_UP, comparators[i], MCPWM_GEN_ACTION_LOW)));
+        ESP_ERROR_CHECK(mcpwm_generator_set_action_on_timer_event(generators[i], MCPWM_GEN_TIMER_EVENT_ACTION(MCPWM_TIMER_DIRECTION_UP, MCPWM_TIMER_EVENT_EMPTY, MCPWM_GEN_ACTION_HIGH))); // le signal est HIGH quand le timer repart de zéro
+        ESP_ERROR_CHECK(mcpwm_generator_set_action_on_compare_event(generators[i], MCPWM_GEN_COMPARE_EVENT_ACTION(MCPWM_TIMER_DIRECTION_UP, comparators[i], MCPWM_GEN_ACTION_LOW))); // le signal est LOW quand le timer atteint la valeur du comparator
     
     }
 
