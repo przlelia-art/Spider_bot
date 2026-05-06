@@ -33,7 +33,18 @@ static inline uint32_t example_angle_to_compare(int angle)
 
 void app_main(void)
 {
-    // 1. Initialiser les pins des servos
+    // création d'un timer pour synchroniser le movement su spider bot
+    mcpwm_timer_handle_t timer = NULL;
+    mcpwm_timer_config_t timer_config = {
+        .group_id = 0,
+        .clk_src = MCPWM_TIMER_CLK_SRC_DEFAULT,
+        .resolution_hz = SERVO_TIMEBASE_RESOLUTION_HZ,
+        .period_ticks = SERVO_TIMEBASE_PERIOD,
+        .count_mode = MCPWM_TIMER_COUNT_MODE_UP,
+    };
+    ESP_ERROR_CHECK(mcpwm_new_timer(&timer_config, &timer));
+
+
     // 2. Initialiser l'I2C pour l'écran
     // 3. Faire bouger les servos
 }
