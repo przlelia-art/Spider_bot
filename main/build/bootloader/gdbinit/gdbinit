@@ -1,0 +1,2 @@
+source /home/lelia/spider_robot/main/build/bootloader/gdbinit/symbols
+source /home/lelia/spider_robot/main/build/bootloader/gdbinit/connect

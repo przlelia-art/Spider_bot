@@ -50,8 +50,27 @@ void app_main(void)
         SERVO_4_GPIO, SERVO_5_GPIO, SERVO_6_GPIO, SERVO_7_GPIO
     };
     mcpwm_cmpr_handle_t comparators[8] = {};
+    mcpwm_gen_handle_t generators[8] = {};
 
+    for (int i = 0; i < 8; i++) {
+        mcpwm_oper_handle_t oper = NULL;
+        mcpwm_operator_config_t operator_config = {
+            .group_id = 0,
+        };
+        ESP_ERROR_CHECK(mcpwm_new_operator(&operator_config, &oper));
+        ESP_ERROR_CHECK(mcpwm_operator_connect_timer(oper, timer));
 
+        mcpwm_comparator_config_t comparator_config = {
+            .flags.update_cmp_on_tez = true,
+        };
+        ESP_ERROR_CHECK(mcpwm_new_comparator(oper, &comparator_config, &comparators[i]));
+
+        mcpwm_generator_config_t generator_config = {
+            .gen_gpio_num = servo_gpios[i],
+        };
+        ESP_ERROR_CHECK(mcpwm_new_generator(oper, &generator_config, &generators[i]));
+    
+    }
 
 
 
