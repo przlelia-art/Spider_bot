@@ -26,6 +26,10 @@
 #define I2C_SDA_GPIO 33
 #define I2C_SCL_GPIO 35
 
+static inline uint32_t example_angle_to_compare(int angle)
+{
+    return (angle - SERVO_MIN_DEGREE) * (SERVO_MAX_PULSEWIDTH_US - SERVO_MIN_PULSEWIDTH_US) / (SERVO_MAX_DEGREE - SERVO_MIN_DEGREE) + SERVO_MIN_PULSEWIDTH_US;
+}
 
 void app_main(void)
 {
