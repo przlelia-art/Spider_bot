@@ -53,23 +53,23 @@ static void i2c_init()
 void app_main(void)
 {
     // création d'un timer pour synchroniser le movement du spider bot
-    mcpwm_timer_handle_t timer = NULL;
+    mcpwm_timer_handle_t timer = NULL; // création de la variable pour stocker le timer null pour le moment
     mcpwm_timer_config_t timer_config = {
-        .group_id = 0,
-        .clk_src = MCPWM_TIMER_CLK_SRC_DEFAULT,
-        .resolution_hz = SERVO_TIMEBASE_RESOLUTION_HZ,
-        .period_ticks = SERVO_TIMEBASE_PERIOD,
-        .count_mode = MCPWM_TIMER_COUNT_MODE_UP,
+        .group_id = 0, // on utilise le groupen MCPWM par défaut
+        .clk_src = MCPWM_TIMER_CLK_SRC_DEFAULT, // source de l'horloge par défaut 
+        .resolution_hz = SERVO_TIMEBASE_RESOLUTION_HZ, // précision d'1MHz
+        .period_ticks = SERVO_TIMEBASE_PERIOD, // fréquence standard des servos
+        .count_mode = MCPWM_TIMER_COUNT_MODE_UP, // timer qui compte vers le haut 
     };
-    ESP_ERROR_CHECK(mcpwm_new_timer(&timer_config, &timer));
+    ESP_ERROR_CHECK(mcpwm_new_timer(&timer_config, &timer)); // on créer vraiment le timer en utilisant la config et le esp error check vérifie que tout c'est bien passé
 
     // création d'un tableau pour pouvoir rappeler plus facilement les pins
     int servo_gpios[8] = {
         SERVO_0_GPIO, SERVO_1_GPIO, SERVO_2_GPIO, SERVO_3_GPIO,
         SERVO_4_GPIO, SERVO_5_GPIO, SERVO_6_GPIO, SERVO_7_GPIO
     };
-    mcpwm_cmpr_handle_t comparators[8] = {};
-    mcpwm_gen_handle_t generators[8] = {};
+    mcpwm_cmpr_handle_t comparators[8] = {}; // tableau de 8 comparators
+    mcpwm_gen_handle_t generators[8] = {}; // tableau de 8 generators
 
     for (int i = 0; i < 8; i++) {
         mcpwm_oper_handle_t oper = NULL;
