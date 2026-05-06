@@ -33,7 +33,7 @@ static inline uint32_t example_angle_to_compare(int angle)
 
 void app_main(void)
 {
-    // création d'un timer pour synchroniser le movement su spider bot
+    // création d'un timer pour synchroniser le movement du spider bot
     mcpwm_timer_handle_t timer = NULL;
     mcpwm_timer_config_t timer_config = {
         .group_id = 0,
