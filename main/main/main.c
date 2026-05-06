@@ -95,9 +95,9 @@ void app_main(void)
     }
 
     // faire en sorte que le timer démarre 
-    ESP_LOGI(TAG, "Enable and start timer");
-    ESP_ERROR_CHECK(mcpwm_timer_enable(timer));
-    ESP_ERROR_CHECK(mcpwm_timer_start_stop(timer, MCPWM_TIMER_START_NO_STOP));
+    ESP_LOGI(TAG, "Enable and start timer"); // message de log pour dire que le timer va démarrer 
+    ESP_ERROR_CHECK(mcpwm_timer_enable(timer)); // on active le timer 
+    ESP_ERROR_CHECK(mcpwm_timer_start_stop(timer, MCPWM_TIMER_START_NO_STOP)); // on démarre le timer le MCPWM_TIMER_START_NO_STOP signifie qu'il tourne en continu sans jamais s'arrêter
 
     // 2. Initialiser l'I2C pour l'écran
     i2c_init();
