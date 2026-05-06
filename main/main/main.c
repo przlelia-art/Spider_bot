@@ -35,18 +35,19 @@ static inline uint32_t example_angle_to_compare(int angle)
     return (angle - SERVO_MIN_DEGREE) * (SERVO_MAX_PULSEWIDTH_US - SERVO_MIN_PULSEWIDTH_US) / (SERVO_MAX_DEGREE - SERVO_MIN_DEGREE) + SERVO_MIN_PULSEWIDTH_US;
 }
 
+// initialisation de l'écran I2C
 static void i2c_init()
 {
-    int i2c_master_port = I2C_NUM_0;
-    i2c_config_t conf;
-    conf.mode = I2C_MODE_MASTER;
-    conf.sda_io_num = I2C_SDA_GPIO;
-    conf.sda_pullup_en = GPIO_PULLUP_ENABLE;
-    conf.scl_io_num = I2C_SCL_GPIO;
-    conf.scl_pullup_en = GPIO_PULLUP_ENABLE;
-    conf.master.clk_speed = I2C_MASTER_FREQ_HZ;
-    i2c_param_config(i2c_master_port, &conf);
-    i2c_driver_install(i2c_master_port, conf.mode, 0, 0, 0);
+    int i2c_master_port = I2C_NUM_0; // on définit le port 
+    i2c_config_t conf; // création de la config
+    conf.mode = I2C_MODE_MASTER; // ESP32 = maître
+    conf.sda_io_num = I2C_SDA_GPIO; // on définit le pin SDA(données)
+    conf.sda_pullup_en = GPIO_PULLUP_ENABLE; // on stabilise le signal
+    conf.scl_io_num = I2C_SCL_GPIO; // on définit le pin SCL(horloge)
+    conf.scl_pullup_en = GPIO_PULLUP_ENABLE; // pareil que le SDA
+    conf.master.clk_speed = I2C_MASTER_FREQ_HZ; // on définit la vitesse de communication
+    i2c_param_config(i2c_master_port, &conf); // on applique la config à l'écran
+    i2c_driver_install(i2c_master_port, conf.mode, 0, 0, 0); // on installe le driver I2C, les 0 = pas de buffer(zone de mémoire temporaire)
 }
 
 void app_main(void)
@@ -98,10 +99,10 @@ void app_main(void)
     ESP_ERROR_CHECK(mcpwm_timer_enable(timer));
     ESP_ERROR_CHECK(mcpwm_timer_start_stop(timer, MCPWM_TIMER_START_NO_STOP));
 
-
-
-
-
     // 2. Initialiser l'I2C pour l'écran
+    i2c_init();
+
+
+
     // 3. Faire bouger les servos
 }
