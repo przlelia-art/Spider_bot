@@ -25,7 +25,7 @@ static const char *TAG = "spider_bot";
 #define SERVO_TIMEBASE_RESOLUTION_HZ 1000000 // précision du timer 1MHz = 1 tick par microseconde)
 #define SERVO_TIMEBASE_PERIOD 20000 // période du signal PWM (20000 ticks = 20ms, soit 50Hz)
 
-// on définit l'I2C
+// on définit les pins de l'I2C
 #define I2C_SDA_GPIO 33
 #define I2C_SCL_GPIO 35
 #define I2C_MASTER_FREQ_HZ 100000
