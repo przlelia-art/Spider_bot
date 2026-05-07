@@ -50,6 +50,14 @@ static void i2c_init()
     i2c_driver_install(i2c_master_port, conf.mode, 0, 0, 0); // on installe le driver I2C, les 0 = pas de buffer(zone de mémoire temporaire)
 }
 
+    // création d'un tableau pour pouvoir rappeler plus facilement les pins
+    int servo_gpios[8] = {
+        SERVO_0_GPIO, SERVO_1_GPIO, SERVO_2_GPIO, SERVO_3_GPIO,
+        SERVO_4_GPIO, SERVO_5_GPIO, SERVO_6_GPIO, SERVO_7_GPIO
+    };
+    mcpwm_cmpr_handle_t comparators[8] = {}; // tableau de 8 comparators(= définit l'angle du servo)
+    mcpwm_gen_handle_t generators[8] = {}; // tableau de 8 generators(il envoie le signal PWM sur le pin GPIO du sevo)
+
 void app_main(void)
 {
     // création d'un timer pour synchroniser le movement du spider bot
@@ -62,14 +70,6 @@ void app_main(void)
         .count_mode = MCPWM_TIMER_COUNT_MODE_UP, // timer qui compte vers le haut 
     };
     ESP_ERROR_CHECK(mcpwm_new_timer(&timer_config, &timer)); // on créer vraiment le timer en utilisant la config et le esp error check vérifie que tout c'est bien passé
-
-    // création d'un tableau pour pouvoir rappeler plus facilement les pins
-    int servo_gpios[8] = {
-        SERVO_0_GPIO, SERVO_1_GPIO, SERVO_2_GPIO, SERVO_3_GPIO,
-        SERVO_4_GPIO, SERVO_5_GPIO, SERVO_6_GPIO, SERVO_7_GPIO
-    };
-    mcpwm_cmpr_handle_t comparators[8] = {}; // tableau de 8 comparators(= définit l'angle du servo)
-    mcpwm_gen_handle_t generators[8] = {}; // tableau de 8 generators(il envoie le signal PWM sur le pin GPIO du sevo)
 
     for (int i = 0; i < 8; i++) { // répétition du code pour les 8 servos 
         mcpwm_oper_handle_t oper = NULL;
