@@ -4,6 +4,7 @@
 #include "driver/mcpwm_prelude.h" // accès a tous les fonctions de MCPWM
 
 extern mcpwm_cmpr_handle_t comparators[8];
+extern uint32_t example_angle_to_compare(int angle);
 
 // fonction pour mettre un servo à un angle précis
 void set_servo_angle(int servo_index, int angle)
