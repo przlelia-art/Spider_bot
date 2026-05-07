@@ -28,3 +28,145 @@ static void play_sequence(const SpiderFrame* frames, int n, int repeats)
             WAIT_MS(frames[f].duration_ms); // on attend avant la frame suivante
         }
 }
+
+
+//Step forward
+
+void step_forward(unsigned int step) {
+  move_speed = leg_move_speed;
+  while (step-- > 0) {
+    if (sst.site_now[2][1] == y_start) {
+      // leg 2&1 move
+      set_site(2, x_default + x_offset, y_start, z_up);
+      wait_all_reach();
+      set_site(2, x_default + x_offset, y_start + 2 * y_step, z_up);
+      wait_all_reach();
+      set_site(2, x_default + x_offset, y_start + 2 * y_step, z_default);
+      wait_all_reach();
+
+      move_speed = body_move_speed;
+
+      set_site(0, x_default + x_offset, y_start, z_default);
+      set_site(1, x_default + x_offset, y_start + 2 * y_step, z_default);
+      set_site(2, x_default - x_offset, y_start + y_step, z_default);
+      set_site(3, x_default - x_offset, y_start + y_step, z_default);
+      wait_all_reach();
+
+      move_speed = leg_move_speed;
+
+      set_site(1, x_default + x_offset, y_start + 2 * y_step, z_up);
+      wait_all_reach();
+      set_site(1, x_default + x_offset, y_start, z_up);
+      wait_all_reach();
+      set_site(1, x_default + x_offset, y_start, z_default);
+      wait_all_reach();
+    } else {
+      //      leg 0&3 move
+      set_site(0, x_default + x_offset, y_start, z_up);
+      wait_all_reach();
+      set_site(0, x_default + x_offset, y_start + 2 * y_step, z_up);
+      wait_all_reach();
+      set_site(0, x_default + x_offset, y_start + 2 * y_step, z_default);
+      wait_all_reach();
+
+      move_speed = body_move_speed;
+
+      set_site(0, x_default - x_offset, y_start + y_step, z_default);
+      set_site(1, x_default - x_offset, y_start + y_step, z_default);
+      set_site(2, x_default + x_offset, y_start, z_default);
+      set_site(3, x_default + x_offset, y_start + 2 * y_step, z_default);
+      wait_all_reach();
+
+      move_speed = leg_move_speed;
+
+      set_site(3, x_default + x_offset, y_start + 2 * y_step, z_up);
+      wait_all_reach();
+      set_site(3, x_default + x_offset, y_start, z_up);
+      wait_all_reach();
+      set_site(3, x_default + x_offset, y_start, z_default);
+      wait_all_reach();
+    }
+  }
+}
+
+
+//Step backward
+
+void step_back(unsigned int step) {
+  move_speed = leg_move_speed;
+  while (step-- > 0) {
+    if (sst.site_now[3][1] == y_start) {
+      // leg 3&0 move
+      set_site(3, x_default + x_offset, y_start, z_up);
+      wait_all_reach();
+      set_site(3, x_default + x_offset, y_start + 2 * y_step, z_up);
+      wait_all_reach();
+      set_site(3, x_default + x_offset, y_start + 2 * y_step, z_default);
+      wait_all_reach();
+
+      move_speed = body_move_speed;
+
+      set_site(0, x_default + x_offset, y_start + 2 * y_step, z_default);
+      set_site(1, x_default + x_offset, y_start, z_default);
+      set_site(2, x_default - x_offset, y_start + y_step, z_default);
+      set_site(3, x_default - x_offset, y_start + y_step, z_default);
+      wait_all_reach();
+
+      move_speed = leg_move_speed;
+
+      set_site(0, x_default + x_offset, y_start + 2 * y_step, z_up);
+      wait_all_reach();
+      set_site(0, x_default + x_offset, y_start, z_up);
+      wait_all_reach();
+      set_site(0, x_default + x_offset, y_start, z_default);
+      wait_all_reach();
+    } else {
+      // leg 1&2 move
+      set_site(1, x_default + x_offset, y_start, z_up);
+      wait_all_reach();
+      set_site(1, x_default + x_offset, y_start + 2 * y_step, z_up);
+      wait_all_reach();
+      set_site(1, x_default + x_offset, y_start + 2 * y_step, z_default);
+      wait_all_reach();
+
+      move_speed = body_move_speed;
+
+      set_site(0, x_default - x_offset, y_start + y_step, z_default);
+      set_site(1, x_default - x_offset, y_start + y_step, z_default);
+      set_site(2, x_default + x_offset, y_start + 2 * y_step, z_default);
+      set_site(3, x_default + x_offset, y_start, z_default);
+      wait_all_reach();
+
+      move_speed = leg_move_speed;
+
+      set_site(2, x_default + x_offset, y_start + 2 * y_step, z_up);
+      wait_all_reach();
+      set_site(2, x_default + x_offset, y_start, z_up);
+      wait_all_reach();
+      set_site(2, x_default + x_offset, y_start, z_default);
+      wait_all_reach();
+    }
+  }
+}
+
+
+//Turn left
+
+void body_left(int i) {
+  set_site(0, sst.site_now[0][0] + i, KEEP, KEEP);
+  set_site(1, sst.site_now[1][0] + i, KEEP, KEEP);
+  set_site(2, sst.site_now[2][0] - i, KEEP, KEEP);
+  set_site(3, sst.site_now[3][0] - i, KEEP, KEEP);
+  wait_all_reach();
+}
+
+
+//Turn right
+
+void body_right(int i) {
+  set_site(0, sst.site_now[0][0] - i, KEEP, KEEP);
+  set_site(1, sst.site_now[1][0] - i, KEEP, KEEP);
+  set_site(2, sst.site_now[2][0] + i, KEEP, KEEP);
+  set_site(3, sst.site_now[3][0] + i, KEEP, KEEP);
+  wait_all_reach();
+}
