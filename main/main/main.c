@@ -4,6 +4,7 @@
 #include "esp_log.h"
 #include "driver/mcpwm_prelude.h"
 #include "driver/i2c.h"
+#include "servos.h"
 
 static const char *TAG = "spider_bot";
 
@@ -30,7 +31,7 @@ static const char *TAG = "spider_bot";
 #define I2C_SCL_GPIO 35
 #define I2C_MASTER_FREQ_HZ 100000
 
-static inline uint32_t example_angle_to_compare(int angle)
+uint32_t example_angle_to_compare(int angle)
 {
     return (angle - SERVO_MIN_DEGREE) * (SERVO_MAX_PULSEWIDTH_US - SERVO_MIN_PULSEWIDTH_US) / (SERVO_MAX_DEGREE - SERVO_MIN_DEGREE) + SERVO_MIN_PULSEWIDTH_US; // convertion d'un angle  en durée de pulse en PWM
 }

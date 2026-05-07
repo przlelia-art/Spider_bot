@@ -6,6 +6,9 @@
 extern mcpwm_cmpr_handle_t comparators[8];
 
 // fonction pour mettre un servo à un angle précis
-void set_servo_angle(int servo_index, int angle);
+void set_servo_angle(int servo_index, int angle)
+    {
+        ESP_ERROR_CHECK(mcpwm_comparator_set_compare_value(comparators[servo_index], example_angle_to_compare(angle)));
+    }
 
 #endif // fin de la portection de l'inclusion
