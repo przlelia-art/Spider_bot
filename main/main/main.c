@@ -96,11 +96,15 @@ void app_main(void)
 
     // test - faire bouger le servo 0 de 45° à 135°
     while (1) {
-        ledc_set_duty(LEDC_MODE, 0, angle_to_duty(45));
+        ledc_set_duty(LEDC_MODE, 0, angle_to_duty(45));  // hanche R1
         ledc_update_duty(LEDC_MODE, 0);
+        ledc_set_duty(LEDC_MODE, 5, angle_to_duty(45));  // R3
+        ledc_update_duty(LEDC_MODE, 5);
         vTaskDelay(pdMS_TO_TICKS(1000));
-        ledc_set_duty(LEDC_MODE, 0, angle_to_duty(135));
+        ledc_set_duty(LEDC_MODE, 0, angle_to_duty(135)); // hanche R1
         ledc_update_duty(LEDC_MODE, 0);
+        ledc_set_duty(LEDC_MODE, 5, angle_to_duty(135)); // R3
+        ledc_update_duty(LEDC_MODE, 5);
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
 }
