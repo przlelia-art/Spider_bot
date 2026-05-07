@@ -11,14 +11,14 @@ static const char *TAG = "spider_bot";
 // Paramètres PWM pour les servos
 #define SERVO_MIN_PULSEWIDTH_US 500  // largeur d'impulsion minimale en microsecondes
 #define SERVO_MAX_PULSEWIDTH_US 2500 // largeur d'impulsion maximale en microsecondes
-#define SERVO_MAX_DEGREE        180  // angle maximum
-#define LEDC_MODE               LEDC_LOW_SPEED_MODE // mode basse vitesse
-#define LEDC_DUTY_RES           LEDC_TIMER_14_BIT   // résolution du timer
-#define LEDC_FREQUENCY          50   // fréquence standard des servos (50Hz = 20ms)
-#define NUM_SERVOS              8    // nombre de servos
+#define SERVO_MAX_DEGREE 180  // angle maximum
+#define LEDC_MODE LEDC_LOW_SPEED_MODE // mode basse vitesse
+#define LEDC_DUTY_RES LEDC_TIMER_14_BIT   // résolution du timer
+#define LEDC_FREQUENCY 50   // fréquence standard des servos (50Hz = 20ms)
+#define NUM_SERVOS 8    // nombre de servos
 
 // angle de démarrage pour tous les servos (position neutre)
-#define SERVO_START_ANGLE       90
+#define SERVO_START_ANGLE 90
 
 // on définit les pins de l'I2C
 #define I2C_SDA_GPIO 33
@@ -60,11 +60,11 @@ void app_main(void)
 {
     // initialisation du timer LEDC — le chef d'orchestre du PWM
     ledc_timer_config_t timer_cfg = {
-        .speed_mode      = LEDC_MODE,      // mode basse vitesse
+        .speed_mode = LEDC_MODE,      // mode basse vitesse
         .duty_resolution = LEDC_DUTY_RES,  // résolution 14 bits
-        .timer_num       = LEDC_TIMER_0,   // on utilise le timer 0
-        .freq_hz         = LEDC_FREQUENCY, // 50Hz = fréquence standard des servos
-        .clk_cfg         = LEDC_AUTO_CLK,  // source d'horloge automatique
+        .timer_num = LEDC_TIMER_0,   // on utilise le timer 0
+        .freq_hz = LEDC_FREQUENCY, // 50Hz = fréquence standard des servos
+        .clk_cfg = LEDC_AUTO_CLK,  // source d'horloge automatique
     };
     ESP_ERROR_CHECK(ledc_timer_config(&timer_cfg));
 
@@ -72,12 +72,12 @@ void app_main(void)
     for (int i = 0; i < NUM_SERVOS; i++) {
         ledc_channel_config_t ch_cfg = {
             .speed_mode = LEDC_MODE,            // mode basse vitesse
-            .channel    = (ledc_channel_t)i,    // canal i (0 à 7)
-            .timer_sel  = LEDC_TIMER_0,         // on utilise le timer 0
-            .intr_type  = LEDC_INTR_DISABLE,    // pas d'interruption
-            .gpio_num   = servo_gpios[i],        // pin GPIO du servo i
-            .duty       = 0,                     // duty cycle initial à 0
-            .hpoint     = 0,
+            .channel = (ledc_channel_t)i,    // canal i (0 à 7)
+            .timer_sel = LEDC_TIMER_0,         // on utilise le timer 0
+            .intr_type = LEDC_INTR_DISABLE,    // pas d'interruption
+            .gpio_num = servo_gpios[i],        // pin GPIO du servo i
+            .duty = 0,                     // duty cycle initial à 0
+            .hpoint = 0,
         };
         ESP_ERROR_CHECK(ledc_channel_config(&ch_cfg));
         servo_angles[i] = SERVO_START_ANGLE; // on stocke l'angle de démarrage
