@@ -30,7 +30,7 @@ static void play_sequence(const SpiderFrame* frames, int n, int repeats)
 }
 
 
-//Step forward
+//Avancer tout droit 
 
 void step_forward(unsigned int step) {
   move_speed = leg_move_speed;
@@ -90,7 +90,7 @@ void step_forward(unsigned int step) {
 }
 
 
-//Step backward
+//Avancer en arrière
 
 void step_back(unsigned int step) {
   move_speed = leg_move_speed;
@@ -150,7 +150,7 @@ void step_back(unsigned int step) {
 }
 
 
-//Turn left
+//Avancer à gauche
 
 void body_left(int i) {
   set_site(0, sst.site_now[0][0] + i, KEEP, KEEP);
@@ -161,7 +161,7 @@ void body_left(int i) {
 }
 
 
-//Turn right
+//Avancer à droite
 
 void body_right(int i) {
   set_site(0, sst.site_now[0][0] - i, KEEP, KEEP);
