@@ -2,114 +2,105 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "esp_log.h"
-#include "driver/mcpwm_prelude.h"
+#include "driver/ledc.h"  // driver PWM pour contrôler les servos
 #include "driver/i2c.h"
 #include "servos.h"
 
 static const char *TAG = "spider_bot";
 
-#define SERVO_MIN_PULSEWIDTH_US 500  // Largeur d'impulsion minimale en microsecondes
-#define SERVO_MAX_PULSEWIDTH_US 2500  // Largeur d'impulsion maximale en microsecondes
-#define SERVO_MIN_DEGREE -90 // Minimum angle
-#define SERVO_MAX_DEGREE 90 // Maximum angle
+// Paramètres PWM pour les servos
+#define SERVO_MIN_PULSEWIDTH_US 500  // largeur d'impulsion minimale en microsecondes
+#define SERVO_MAX_PULSEWIDTH_US 2500 // largeur d'impulsion maximale en microsecondes
+#define SERVO_MAX_DEGREE        180  // angle maximum
+#define LEDC_MODE               LEDC_LOW_SPEED_MODE // mode basse vitesse
+#define LEDC_DUTY_RES           LEDC_TIMER_14_BIT   // résolution du timer
+#define LEDC_FREQUENCY          50   // fréquence standard des servos (50Hz = 20ms)
+#define NUM_SERVOS              8    // nombre de servos
 
-// on définit les pins des servos moteurs
-#define SERVO_0_GPIO 1
-#define SERVO_1_GPIO 2
-#define SERVO_2_GPIO 4
-#define SERVO_3_GPIO 6
-#define SERVO_4_GPIO 8
-#define SERVO_5_GPIO 10
-#define SERVO_6_GPIO 13
-#define SERVO_7_GPIO 14
-
-#define SERVO_TIMEBASE_RESOLUTION_HZ 1000000 // précision du timer 1MHz = 1 tick par microseconde)
-#define SERVO_TIMEBASE_PERIOD 20000 // période du signal PWM (20000 ticks = 20ms, soit 50Hz)
+// angle de démarrage pour tous les servos (position neutre)
+#define SERVO_START_ANGLE       90
 
 // on définit les pins de l'I2C
 #define I2C_SDA_GPIO 33
 #define I2C_SCL_GPIO 35
 #define I2C_MASTER_FREQ_HZ 100000
 
-uint32_t example_angle_to_compare(int angle)
-{
-    return (angle - SERVO_MIN_DEGREE) * (SERVO_MAX_PULSEWIDTH_US - SERVO_MIN_PULSEWIDTH_US) / (SERVO_MAX_DEGREE - SERVO_MIN_DEGREE) + SERVO_MIN_PULSEWIDTH_US; // convertion d'un angle  en durée de pulse en PWM
+// tableau des pins des servos
+static const int servo_gpios[NUM_SERVOS] = {
+    1, 2, 4, 6, 8, 10, 13, 14
+};
+
+// angles actuels des servos
+static int servo_angles[NUM_SERVOS];
+
+// conversion angle -> duty cycle (durée du pulse PWM)
+uint32_t angle_to_duty(uint32_t angle) {
+    uint32_t pulse_us = SERVO_MIN_PULSEWIDTH_US +
+        (angle * (SERVO_MAX_PULSEWIDTH_US - SERVO_MIN_PULSEWIDTH_US))
+        / SERVO_MAX_DEGREE;
+    return (pulse_us * 16384) / 20000;
 }
 
 // initialisation de l'écran I2C
 static void i2c_init()
 {
-    int i2c_master_port = I2C_NUM_0; // on définit le port 
+    int i2c_master_port = I2C_NUM_0; // on définit le port
     i2c_config_t conf; // création de la config
     conf.mode = I2C_MODE_MASTER; // ESP32 = maître
-    conf.sda_io_num = I2C_SDA_GPIO; // on définit le pin SDA(données)
+    conf.sda_io_num = I2C_SDA_GPIO; // on définit le pin SDA (données)
     conf.sda_pullup_en = GPIO_PULLUP_ENABLE; // on stabilise le signal
-    conf.scl_io_num = I2C_SCL_GPIO; // on définit le pin SCL(horloge)
+    conf.scl_io_num = I2C_SCL_GPIO; // on définit le pin SCL (horloge)
     conf.scl_pullup_en = GPIO_PULLUP_ENABLE; // pareil que le SDA
     conf.master.clk_speed = I2C_MASTER_FREQ_HZ; // on définit la vitesse de communication
-    i2c_param_config(i2c_master_port, &conf); // on applique la config à l'écran
-    i2c_driver_install(i2c_master_port, conf.mode, 0, 0, 0); // on installe le driver I2C, les 0 = pas de buffer(zone de mémoire temporaire)
+    i2c_param_config(i2c_master_port, &conf); // on applique la config
+    i2c_driver_install(i2c_master_port, conf.mode, 0, 0, 0); // on installe le driver I2C
 }
-
-    // création d'un tableau pour pouvoir rappeler plus facilement les pins
-    int servo_gpios[8] = {
-        SERVO_0_GPIO, SERVO_1_GPIO, SERVO_2_GPIO, SERVO_3_GPIO,
-        SERVO_4_GPIO, SERVO_5_GPIO, SERVO_6_GPIO, SERVO_7_GPIO
-    };
-    mcpwm_cmpr_handle_t comparators[8] = {}; // tableau de 8 comparators(= définit l'angle du servo)
-    mcpwm_gen_handle_t generators[8] = {}; // tableau de 8 generators(il envoie le signal PWM sur le pin GPIO du sevo)
 
 void app_main(void)
 {
-    // création d'un timer pour synchroniser le movement du spider bot
-    mcpwm_timer_handle_t timer = NULL; // création de la variable pour stocker le timer null pour le moment
-    mcpwm_timer_config_t timer_config = {
-        .group_id = 0, // on utilise le groupen MCPWM par défaut
-        .clk_src = MCPWM_TIMER_CLK_SRC_PLL_F160M, // source de l'horloge
-        .resolution_hz = SERVO_TIMEBASE_RESOLUTION_HZ, // précision d'1MHz
-        .period_ticks = SERVO_TIMEBASE_PERIOD, // fréquence standard des servos
-        .count_mode = MCPWM_TIMER_COUNT_MODE_UP, // timer qui compte vers le haut 
+    // initialisation du timer LEDC — le chef d'orchestre du PWM
+    ledc_timer_config_t timer_cfg = {
+        .speed_mode      = LEDC_MODE,      // mode basse vitesse
+        .duty_resolution = LEDC_DUTY_RES,  // résolution 14 bits
+        .timer_num       = LEDC_TIMER_0,   // on utilise le timer 0
+        .freq_hz         = LEDC_FREQUENCY, // 50Hz = fréquence standard des servos
+        .clk_cfg         = LEDC_AUTO_CLK,  // source d'horloge automatique
     };
-    ESP_ERROR_CHECK(mcpwm_new_timer(&timer_config, &timer)); // on créer vraiment le timer en utilisant la config et le esp error check vérifie que tout c'est bien passé
+    ESP_ERROR_CHECK(ledc_timer_config(&timer_cfg));
 
-    for (int i = 0; i < 8; i++) { // répétition du code pour les 8 servos 
-        mcpwm_oper_handle_t oper = NULL;
-        mcpwm_operator_config_t operator_config = {
-            .group_id = 0,
+    // initialisation des 8 canaux LEDC (un par servo)
+    for (int i = 0; i < NUM_SERVOS; i++) {
+        ledc_channel_config_t ch_cfg = {
+            .speed_mode = LEDC_MODE,            // mode basse vitesse
+            .channel    = (ledc_channel_t)i,    // canal i (0 à 7)
+            .timer_sel  = LEDC_TIMER_0,         // on utilise le timer 0
+            .intr_type  = LEDC_INTR_DISABLE,    // pas d'interruption
+            .gpio_num   = servo_gpios[i],        // pin GPIO du servo i
+            .duty       = 0,                     // duty cycle initial à 0
+            .hpoint     = 0,
         };
-        ESP_ERROR_CHECK(mcpwm_new_operator(&operator_config, &oper));
-        ESP_ERROR_CHECK(mcpwm_operator_connect_timer(oper, timer)); // création de l'operator et on le connecte au timer - lien entre le timer et le servo
-
-        mcpwm_comparator_config_t comparator_config = {
-            .flags.update_cmp_on_tez = true,
-        };
-        ESP_ERROR_CHECK(mcpwm_new_comparator(oper, &comparator_config, &comparators[i])); //création du comparator pour le servo, c'est celui qui va définir l'angle en comparant la valeur du timer avec la durée de pulse souhaitée
-
-        mcpwm_generator_config_t generator_config = {
-            .gen_gpio_num = servo_gpios[i],
-        };
-        ESP_ERROR_CHECK(mcpwm_new_generator(oper, &generator_config, &generators[i])); // on créer le genrator sur le bon pin GPIO, c'est lui qui envoie physiquement le signal au servo
-
-        ESP_ERROR_CHECK(mcpwm_generator_set_action_on_timer_event(generators[i], MCPWM_GEN_TIMER_EVENT_ACTION(MCPWM_TIMER_DIRECTION_UP, MCPWM_TIMER_EVENT_EMPTY, MCPWM_GEN_ACTION_HIGH))); // le signal est HIGH quand le timer repart de zéro
-        ESP_ERROR_CHECK(mcpwm_generator_set_action_on_compare_event(generators[i], MCPWM_GEN_COMPARE_EVENT_ACTION(MCPWM_TIMER_DIRECTION_UP, comparators[i], MCPWM_GEN_ACTION_LOW))); // le signal est LOW quand le timer atteint la valeur du comparator
-    
+        ESP_ERROR_CHECK(ledc_channel_config(&ch_cfg));
+        servo_angles[i] = SERVO_START_ANGLE; // on stocke l'angle de démarrage
     }
 
-    // faire en sorte que le timer démarre 
-    ESP_LOGI(TAG, "Enable and start timer"); // message de log pour dire que le timer va démarrer 
-    ESP_ERROR_CHECK(mcpwm_timer_enable(timer)); // on active le timer 
-    ESP_ERROR_CHECK(mcpwm_timer_start_stop(timer, MCPWM_TIMER_START_NO_STOP)); // on démarre le timer le MCPWM_TIMER_START_NO_STOP signifie qu'il tourne en continu sans jamais s'arrêter
+    // mise à l'angle de démarrage de tous les servos
+    ESP_LOGI(TAG, "Mise en position de démarrage (%d degrés)", SERVO_START_ANGLE);
+    for (int i = 0; i < NUM_SERVOS; i++) {
+        ledc_set_duty(LEDC_MODE, (ledc_channel_t)i, angle_to_duty(SERVO_START_ANGLE));
+        ledc_update_duty(LEDC_MODE, (ledc_channel_t)i);
+    }
+    vTaskDelay(pdMS_TO_TICKS(1000)); // on attend 1 seconde que tous les servos soient en position
 
-    // 2. Initialiser l'I2C pour l'écran
+    // initialisation I2C pour l'écran OLED
     i2c_init();
 
-    // 3. Faire bouger les servos
-    // test - faire bouger le servo 0
+    // test - faire bouger le servo 0 de 45° à 135°
     while (1) {
-        set_servo_angle(0, -45);
+        ledc_set_duty(LEDC_MODE, 0, angle_to_duty(45));
+        ledc_update_duty(LEDC_MODE, 0);
         vTaskDelay(pdMS_TO_TICKS(1000));
-        set_servo_angle(0, 45);
+        ledc_set_duty(LEDC_MODE, 0, angle_to_duty(135));
+        ledc_update_duty(LEDC_MODE, 0);
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
-
 }
