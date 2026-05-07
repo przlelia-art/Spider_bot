@@ -65,7 +65,7 @@ void app_main(void)
     mcpwm_timer_handle_t timer = NULL; // création de la variable pour stocker le timer null pour le moment
     mcpwm_timer_config_t timer_config = {
         .group_id = 0, // on utilise le groupen MCPWM par défaut
-        .clk_src = MCPWM_TIMER_CLK_SRC_DEFAULT, // source de l'horloge par défaut 
+        .clk_src = MCPWM_TIMER_CLK_SRC_PLL_F160M, // source de l'horloge
         .resolution_hz = SERVO_TIMEBASE_RESOLUTION_HZ, // précision d'1MHz
         .period_ticks = SERVO_TIMEBASE_PERIOD, // fréquence standard des servos
         .count_mode = MCPWM_TIMER_COUNT_MODE_UP, // timer qui compte vers le haut 
@@ -103,7 +103,13 @@ void app_main(void)
     // 2. Initialiser l'I2C pour l'écran
     i2c_init();
 
-
-
     // 3. Faire bouger les servos
+    // test - faire bouger le servo 0
+    while (1) {
+        set_servo_angle(0, -45);
+        vTaskDelay(pdMS_TO_TICKS(1000));
+        set_servo_angle(0, 45);
+        vTaskDelay(pdMS_TO_TICKS(1000));
+    }
+
 }
