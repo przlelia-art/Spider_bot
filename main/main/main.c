@@ -40,6 +40,9 @@ static const int servo_start_angles[NUM_SERVOS] = {
     135  // servo 7 - L4 jambe gauche arrière
 };
 
+// angles actuels des servos
+static int servo_angles[NUM_SERVOS];
+
 // conversion angle -> duty cycle (durée du pulse PWM)
 uint32_t angle_to_duty(uint32_t angle) {
     uint32_t pulse_us = SERVO_MIN_PULSEWIDTH_US +
@@ -87,7 +90,7 @@ void app_main(void)
             .hpoint = 0,
         };
         ESP_ERROR_CHECK(ledc_channel_config(&ch_cfg));
-        servo_angles[i] = SERVO_START_ANGLE; // on stocke l'angle de démarrage
+        servo_angles[i] = servo_start_angles[i]; // on stocke l'angle de démarrage
     }
 
     // mise à l'angle de démarrage de tous les servos
