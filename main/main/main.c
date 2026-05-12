@@ -107,12 +107,12 @@ void app_main(void)
     while (1) {
         // toutes les hanches à gauche
         for (int i = 0; i < 4; i++)
-            set_servo_angle(i, servo_start_angles[i] - 20);
+            set_servo_angle(i, servo_start_angles[i] - 40);
         vTaskDelay(pdMS_TO_TICKS(500));
     
         // toutes les hanches à droite
         for (int i = 0; i < 4; i++)
-            set_servo_angle(i, servo_start_angles[i] + 20);
+            set_servo_angle(i, servo_start_angles[i] + 40);
         vTaskDelay(pdMS_TO_TICKS(500));
     
         // retour position neutre
