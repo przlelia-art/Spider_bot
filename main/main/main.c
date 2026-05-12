@@ -104,10 +104,7 @@ void app_main(void)
     // initialisation I2C pour l'écran OLED
     i2c_init();
 
-    // test - faire bouger le servo 0 de 45° à 135°
+// le robot reste en position neutre
     while (1) {
-        ledc_set_duty(LEDC_MODE, 7, angle_to_duty(135));
-        ledc_update_duty(LEDC_MODE, 7);
-        vTaskDelay(pdMS_TO_TICKS(2000));
+        vTaskDelay(pdMS_TO_TICKS(1000));
     }
-}
