@@ -30,8 +30,17 @@ static const int servo_gpios[NUM_SERVOS] = {
     1, 2, 4, 6, 8, 10, 13, 14
 };
 
-// angles actuels des servos
-static int servo_angles[NUM_SERVOS];
+// angles neutres de chaque servo
+static const int servo_start_angles[NUM_SERVOS] = {
+    80,  // servo 0 - R1 hanche droite avant
+    85,  // servo 1 - R2 hanche droite arrière
+    85,  // servo 2 - L1 hanche gauche avant
+    80,  // servo 3 - L2 hanche gauche arrière
+    80,  // servo 4 - R4 jambe droite arrière
+    120, // servo 5 - R3 jambe droite avant
+    80,  // servo 6 - L3 jambe gauche avant
+    135  // servo 7 - L4 jambe gauche arrière
+};
 
 // conversion angle -> duty cycle (durée du pulse PWM)
 uint32_t angle_to_duty(uint32_t angle) {
@@ -84,9 +93,9 @@ void app_main(void)
     }
 
     // mise à l'angle de démarrage de tous les servos
-    ESP_LOGI(TAG, "Mise en position de démarrage (%d degrés)", SERVO_START_ANGLE);
+    ESP_LOGI(TAG, "Mise en position de démarrage");
     for (int i = 0; i < NUM_SERVOS; i++) {
-        ledc_set_duty(LEDC_MODE, (ledc_channel_t)i, angle_to_duty(SERVO_START_ANGLE));
+        ledc_set_duty(LEDC_MODE, (ledc_channel_t)i, angle_to_duty(servo_start_angles[i]));
         ledc_update_duty(LEDC_MODE, (ledc_channel_t)i);
     }
     vTaskDelay(pdMS_TO_TICKS(1000)); // on attend 1 seconde que tous les servos soient en position
