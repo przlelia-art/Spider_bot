@@ -105,14 +105,18 @@ void app_main(void)
     i2c_init();
 
     while (1) {
-        // hanches vers une position
-        for (int i = 0; i < 4; i++)
-            set_servo_angle(i, 60);
+        // hanches droites à 60°, hanches gauches à 110°
+        set_servo_angle(0, 60);   // R1
+        set_servo_angle(1, 60);   // R2
+        set_servo_angle(2, 110);  // L1
+        set_servo_angle(3, 110);  // L2
         vTaskDelay(pdMS_TO_TICKS(500));
     
-        // hanches vers l'autre position
-        for (int i = 0; i < 4; i++)
-            set_servo_angle(i, 110);
+        // hanches droites à 110°, hanches gauches à 60°
+        set_servo_angle(0, 110);  // R1
+        set_servo_angle(1, 110);  // R2
+        set_servo_angle(2, 60);   // L1
+        set_servo_angle(3, 60);   // L2
         vTaskDelay(pdMS_TO_TICKS(500));
     
         // retour position neutre
