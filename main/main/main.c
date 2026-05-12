@@ -34,7 +34,7 @@ static const int servo_start_angles[NUM_SERVOS] = {
     85,  // servo 1 - R2 hanche droite arrière
     85,  // servo 2 - L1 hanche gauche avant
     80,  // servo 3 - L2 hanche gauche arrière
-    85,  // servo 4 - R4 jambe droite arrière
+    90,  // servo 4 - R4 jambe droite arrière
     120, // servo 5 - R3 jambe droite avant
     80,  // servo 6 - L3 jambe gauche avant
     135  // servo 7 - L4 jambe gauche arrière
@@ -108,3 +108,4 @@ void app_main(void)
     while (1) {
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
+}
