@@ -104,8 +104,20 @@ void app_main(void)
     // initialisation I2C pour l'écran OLED
     i2c_init();
 
-// le robot reste en position neutre
     while (1) {
-        vTaskDelay(pdMS_TO_TICKS(1000));
+        // toutes les hanches à gauche
+        for (int i = 0; i < 4; i++)
+            set_servo_angle(i, servo_start_angles[i] - 20);
+        vTaskDelay(pdMS_TO_TICKS(500));
+    
+        // toutes les hanches à droite
+        for (int i = 0; i < 4; i++)
+            set_servo_angle(i, servo_start_angles[i] + 20);
+        vTaskDelay(pdMS_TO_TICKS(500));
+    
+        // retour position neutre
+        for (int i = 0; i < NUM_SERVOS; i++)
+            set_servo_angle(i, servo_start_angles[i]);
+        vTaskDelay(pdMS_TO_TICKS(500));
     }
 }
