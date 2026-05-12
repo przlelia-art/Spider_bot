@@ -17,8 +17,6 @@ static const char *TAG = "spider_bot";
 #define LEDC_FREQUENCY 50   // fréquence standard des servos (50Hz = 20ms)
 #define NUM_SERVOS 8    // nombre de servos
 
-// angle de démarrage pour tous les servos (position neutre)
-#define SERVO_START_ANGLE 90
 
 // on définit les pins de l'I2C
 #define I2C_SDA_GPIO 33
