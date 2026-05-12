@@ -5,6 +5,7 @@
 
 extern mcpwm_cmpr_handle_t comparators[8];
 extern uint32_t example_angle_to_compare(int angle);
+extern uint32_t angle_to_duty(uint32_t angle);
 
 // fonction pour mettre un servo à un angle précis
 void set_servo_angle(int servo_index, int angle)
