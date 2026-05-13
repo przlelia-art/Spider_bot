@@ -49,3 +49,12 @@ static const SpiderFrame walk_seq[] = {
 
 // maintenant c'est l'autre diagonale qui se lève
     { {   0, -20,  20,   0,   0, -30,  30,   0 }, 200 },
+
+// on pose cette deuxième diagonale vers l'avant, un cycle complet
+    { {   0,  20, -20,   0,   0,   0,   0,   0 }, 200 },
+
+// steps = nombre de cycles de marche qu'on veut faire
+void do_walk(int steps)
+{
+    play_sequence(walk_seq, 4, steps);
+}
