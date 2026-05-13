@@ -38,3 +38,49 @@ void do_neutral(void)
 {
     play_sequence(neutral_seq, 1, 1);
 }
+
+static const SpiderFrame walk_seq[] = {
+    // on lève les pattes avant-droite et arrière-gauche en même temps
+    { { -20,   0,   0,  20, -30,   0,   0,  30 }, 200 },
+};
+
+// on pose ces mêmes pattes vers l'avant
+    { {  20,   0,   0, -20,   0,   0,   0,   0 }, 200 },
+
+// maintenant c'est l'autre diagonale qui se lève
+    { {   0, -20,  20,   0,   0, -30,  30,   0 }, 200 },
+
+// on pose cette deuxième diagonale vers l'avant, un cycle complet
+    { {   0,  20, -20,   0,   0,   0,   0,   0 }, 200 },
+
+// steps = nombre de cycles de marche qu'on veut faire
+void do_walk(int steps)
+{
+    play_sequence(walk_seq, 4, steps);
+}
+
+static const SpiderFrame dance_seq[] = {
+    // le robot se penche sur la gauche
+    { { -30,  30, -30,  30,   0,   0,   0,   0 }, 300 },
+};
+
+// puis sur la droite
+    { {  30, -30,  30, -30,   0,   0,   0,   0 }, 300 },
+
+// les jambes montent
+    { {   0,   0,   0,   0, -45,  45, -45,  45 }, 400 },
+
+// les jambes descendent
+    { {   0,   0,   0,   0,  45, -45,  45, -45 }, 400 },
+
+// retour au centre pour finir proprement
+    { {   0,   0,   0,   0,   0,   0,   0,   0 }, 300 },
+};
+
+// on joue la danse 3 fois
+void do_dance(void)
+{
+    play_sequence(dance_seq, 5, 3);
+}
+
+#endif // MOVEMENT_H
