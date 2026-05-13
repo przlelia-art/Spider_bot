@@ -117,15 +117,12 @@ void app_main(void)
     i2c_init();
 
     while (1) {
-        for (int i = 0; i < NUM_SERVOS; i++) {
-            ESP_LOGI(TAG, ">>> Servo %d (%s) -> 60 deg", i, noms[i]);
-            set_servo_angle(i, 60);
-            vTaskDelay(pdMS_TO_TICKS(1500));
-        
-            ESP_LOGI(TAG, ">>> Servo %d (%s) -> 120 deg", i, noms[i]);
-            set_servo_angle(i, 120);
-            vTaskDelay(pdMS_TO_TICKS(1500));
+        ledc_set_duty(LEDC_MODE, 0, angle_to_duty(30));
+        ledc_update_duty(LEDC_MODE, 0);
+        vTaskDelay(pdMS_TO_TICKS(1000));
+        ledc_set_duty(LEDC_MODE, 0, angle_to_duty(150));
+        ledc_update_duty(LEDC_MODE, 0);
+        vTaskDelay(pdMS_TO_TICKS(1000));
     }
-}
 
 }
