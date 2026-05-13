@@ -41,6 +41,8 @@ void do_neutral(void)
 
 static const SpiderFrame walk_seq[] = {
     // on lève les pattes avant-droite et arrière-gauche en même temps
-    // c'est comme ça que marchent les vrais animaux (en diagonale)
     { { -20,   0,   0,  20, -30,   0,   0,  30 }, 200 },
 };
+
+// on pose ces mêmes pattes vers l'avant
+    { {  20,   0,   0, -20,   0,   0,   0,   0 }, 200 },
