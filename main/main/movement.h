@@ -69,3 +69,18 @@ static const SpiderFrame dance_seq[] = {
 
 // les jambes montent
     { {   0,   0,   0,   0, -45,  45, -45,  45 }, 400 },
+
+// les jambes descendent
+    { {   0,   0,   0,   0,  45, -45,  45, -45 }, 400 },
+
+// retour au centre pour finir proprement
+    { {   0,   0,   0,   0,   0,   0,   0,   0 }, 300 },
+};
+
+// on joue la danse 3 fois
+void do_dance(void)
+{
+    play_sequence(dance_seq, 5, 3);
+}
+
+#endif // MOVEMENT_H
