@@ -46,3 +46,6 @@ static const SpiderFrame walk_seq[] = {
 
 // on pose ces mêmes pattes vers l'avant
     { {  20,   0,   0, -20,   0,   0,   0,   0 }, 200 },
+
+// maintenant c'est l'autre diagonale qui se lève
+    { {   0, -20,  20,   0,   0, -30,  30,   0 }, 200 },
