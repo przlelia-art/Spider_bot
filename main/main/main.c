@@ -36,8 +36,8 @@ static const int servo_start_angles[NUM_SERVOS] = {
     80,  // servo 3 - L2 hanche gauche arrière
     95,  // servo 4 - R4 jambe droite arrière
     120, // servo 5 - R3 jambe droite avant
-    80,  // servo 6 - L3 jambe gauche avant
-    135  // servo 7 - L4 jambe gauche arrière
+    90,  // servo 6 - L3 jambe gauche avant
+    90  // servo 7 - L4 jambe gauche arrière
 };
 
 // angles actuels des servos
@@ -117,26 +117,10 @@ void app_main(void)
     i2c_init();
 
     while (1) {
-        // hanches à 60°
-        ledc_set_duty(LEDC_MODE, 0, angle_to_duty(60));
-        ledc_update_duty(LEDC_MODE, 0);
-        ledc_set_duty(LEDC_MODE, 1, angle_to_duty(60));
-        ledc_update_duty(LEDC_MODE, 1);
-        ledc_set_duty(LEDC_MODE, 2, angle_to_duty(60));
-        ledc_update_duty(LEDC_MODE, 2);
-        ledc_set_duty(LEDC_MODE, 3, angle_to_duty(60));
-        ledc_update_duty(LEDC_MODE, 3);
-        vTaskDelay(pdMS_TO_TICKS(1000));
-
-        // hanches à 120°
-        ledc_set_duty(LEDC_MODE, 0, angle_to_duty(120));
-        ledc_update_duty(LEDC_MODE, 0);
-        ledc_set_duty(LEDC_MODE, 1, angle_to_duty(120));
-        ledc_update_duty(LEDC_MODE, 1);
-        ledc_set_duty(LEDC_MODE, 2, angle_to_duty(120));
-        ledc_update_duty(LEDC_MODE, 2);
-        ledc_set_duty(LEDC_MODE, 3, angle_to_duty(120));
-        ledc_update_duty(LEDC_MODE, 3);
+        for (int i = 0; i < NUM_SERVOS; i++) {
+            ledc_set_duty(LEDC_MODE, (ledc_channel_t)i, angle_to_duty(servo_start_angles[i]));
+            ledc_update_duty(LEDC_MODE, (ledc_channel_t)i);
+        }
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
 
