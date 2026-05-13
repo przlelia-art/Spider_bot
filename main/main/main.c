@@ -105,11 +105,17 @@ void app_main(void)
     i2c_init();
 
     while (1) {
-        set_servo_angle(2, 60);   // L1
-        set_servo_angle(3, 60);   // L2
-        vTaskDelay(pdMS_TO_TICKS(1000));
-        set_servo_angle(2, 120);  // L1
-        set_servo_angle(3, 120);  // L2
-        vTaskDelay(pdMS_TO_TICKS(1000));
-    }
+        // Position A : les deux hanches d'un côté
+        ESP_LOGI(TAG, "R1+R2 -> position A");
+        set_servo_angle(0, 105);  // R1 a +25 du neutre
+        set_servo_angle(1, 110);  // R2 a +25 du neutre
+        vTaskDelay(pdMS_TO_TICKS(1500));
+    
+        // Position B : les deux hanches de l'autre côté
+        ESP_LOGI(TAG, "R1+R2 -> position B");
+        set_servo_angle(0, 55);   // R1 a -25 du neutre
+        set_servo_angle(1, 60);   // R2 a -25 du neutre
+        vTaskDelay(pdMS_TO_TICKS(1500));
+    } 
+
 }
