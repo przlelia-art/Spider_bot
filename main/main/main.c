@@ -105,8 +105,10 @@ void app_main(void)
     i2c_init();
 
     while (1) {
+        ESP_LOGI(TAG, "Position 20");
         set_servo_angle(0, 20);
         vTaskDelay(pdMS_TO_TICKS(1000));
+        ESP_LOGI(TAG, "Position 160");
         set_servo_angle(0, 160);
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
