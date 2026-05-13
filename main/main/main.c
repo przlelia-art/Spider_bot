@@ -105,11 +105,11 @@ void app_main(void)
     i2c_init();
 
     while (1) {
-        set_servo_angle(0, 60);   // R1
-        set_servo_angle(1, 60);   // R2
+        set_servo_angle(2, 60);   // L1
+        set_servo_angle(3, 60);   // L2
         vTaskDelay(pdMS_TO_TICKS(1000));
-        set_servo_angle(0, 120);  // R1
-        set_servo_angle(1, 120);  // R2
+        set_servo_angle(2, 120);  // L1
+        set_servo_angle(3, 120);  // L2
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
 }
