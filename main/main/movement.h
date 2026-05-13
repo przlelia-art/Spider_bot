@@ -58,3 +58,8 @@ void do_walk(int steps)
 {
     play_sequence(walk_seq, 4, steps);
 }
+
+static const SpiderFrame dance_seq[] = {
+    // le robot se penche sur la gauche
+    { { -30,  30, -30,  30,   0,   0,   0,   0 }, 300 },
+};
