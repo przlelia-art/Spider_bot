@@ -4,83 +4,72 @@
 #include <stdint.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
-#include "servos.h"
+#include "driver/ledc.h"
 
-// Raccourci pour pas écrire vTaskDelay à chaque fois
 #define WAIT_MS(ms) vTaskDelay(pdMS_TO_TICKS(ms))
 
-// une "frame" c'est la position de tous les servos à un instant T
+#define LEDC_MODE        LEDC_LOW_SPEED_MODE
+#define NUM_SERVOS       8
+
+// angles de départ de ton camarade, on construit tout autour
+static const int servo_start_angles[NUM_SERVOS] = {
+    90, 90, 85, 80, 95, 120, 80, 135
+};
+
+// la même fonction que dans main.c pour convertir un angle en duty
+static uint32_t angle_to_duty(uint32_t angle) {
+    uint32_t pulse_us = 500 + (angle * (2500 - 500)) / 180;
+    return (pulse_us * 16384) / 20000;
+}
+
+// bouger un servo
+static void set_servo_angle(int index, int angle) {
+    if (index < 0 || index >= NUM_SERVOS) return;
+    if (angle < 0)   angle = 0;
+    if (angle > 180) angle = 180;
+    ledc_set_duty(LEDC_MODE, (ledc_channel_t)index, angle_to_duty(angle));
+    ledc_update_duty(LEDC_MODE, (ledc_channel_t)index);
+}
+
+// une frame = position des 8 servos à un instant T (angles 0 à 180°)
 typedef struct {
-    int      angles[8];    // angle de chacun des 8 servos
-    uint32_t duration_ms;  // combien de temps on reste dans cette position
+    int      angles[8];
+    uint32_t duration_ms;
 } SpiderFrame;
 
-#endif // MOVEMENT_H
-
-// cette fonction prend un tableau de frames et les joue dans l'ordre
-// repeat permet de rejouer la séquence plusieurs fois si besoin
 static void play_sequence(const SpiderFrame* frames, int n, int repeats)
 {
     for (int r = 0; r < repeats; r++)
         for (int f = 0; f < n; f++) {
-            for (int s = 0; s < 8; s++)
-                set_servo_angle(s, frames[f].angles[s]); // on bouge chaque servo
-            WAIT_MS(frames[f].duration_ms); // on attend avant la frame suivante
+            for (int s = 0; s < NUM_SERVOS; s++)
+                set_servo_angle(s, frames[f].angles[s]);
+            WAIT_MS(frames[f].duration_ms);
         }
 }
 
-// tous les servos à 0 = le robot est bien centré et stable
+// position neutre = exactement les angles de départ de ton camarade
 static const SpiderFrame neutral_seq[] = {
-    { { 0, 0, 0, 0, 0, 0, 0, 0 }, 500 },
+    { { 90, 90, 85, 80, 95, 120, 80, 135 }, 500 },
 };
+void do_neutral(void) { play_sequence(neutral_seq, 1, 1); }
 
-void do_neutral(void)
-{
-    play_sequence(neutral_seq, 1, 1);
-}
-
+// marche — angles construits autour des angles de départ
 static const SpiderFrame walk_seq[] = {
-    // on lève les pattes avant-droite et arrière-gauche en même temps
-    { { -20,   0,   0,  20, -30,   0,   0,  30 }, 200 },
+    { {  70,  90,  85, 100,  65, 120,  80, 165 }, 200 },
+    { { 110,  90,  85,  60,  95, 120,  80, 135 }, 200 },
+    { {  90,  70, 105,  80,  95,  90, 110, 135 }, 200 },
+    { {  90, 110,  65,  80,  95, 120,  80, 135 }, 200 },
 };
+void do_walk(int steps) { play_sequence(walk_seq, 4, steps); }
 
-// on pose ces mêmes pattes vers l'avant
-    { {  20,   0,   0, -20,   0,   0,   0,   0 }, 200 },
-
-// maintenant c'est l'autre diagonale qui se lève
-    { {   0, -20,  20,   0,   0, -30,  30,   0 }, 200 },
-
-// on pose cette deuxième diagonale vers l'avant, un cycle complet
-    { {   0,  20, -20,   0,   0,   0,   0,   0 }, 200 },
-
-// steps = nombre de cycles de marche qu'on veut faire
-void do_walk(int steps)
-{
-    play_sequence(walk_seq, 4, steps);
-}
-
+// danse
 static const SpiderFrame dance_seq[] = {
-    // le robot se penche sur la gauche
-    { { -30,  30, -30,  30,   0,   0,   0,   0 }, 300 },
+    { {  60, 120,  55,  50,  95, 120,  80, 135 }, 300 },
+    { { 120,  60, 115, 110,  95, 120,  80, 135 }, 300 },
+    { {  90,  90,  85,  80,  50,  75,  35,  90 }, 400 },
+    { {  90,  90,  85,  80, 140, 165, 125, 180 }, 400 },
+    { {  90,  90,  85,  80,  95, 120,  80, 135 }, 300 },
 };
-
-// puis sur la droite
-    { {  30, -30,  30, -30,   0,   0,   0,   0 }, 300 },
-
-// les jambes montent
-    { {   0,   0,   0,   0, -45,  45, -45,  45 }, 400 },
-
-// les jambes descendent
-    { {   0,   0,   0,   0,  45, -45,  45, -45 }, 400 },
-
-// retour au centre pour finir proprement
-    { {   0,   0,   0,   0,   0,   0,   0,   0 }, 300 },
-};
-
-// on joue la danse 3 fois
-void do_dance(void)
-{
-    play_sequence(dance_seq, 5, 3);
-}
+void do_dance(void) { play_sequence(dance_seq, 5, 3); }
 
 #endif // MOVEMENT_H
