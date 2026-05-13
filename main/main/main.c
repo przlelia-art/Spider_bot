@@ -117,11 +117,26 @@ void app_main(void)
     i2c_init();
 
     while (1) {
-        ledc_set_duty(LEDC_MODE, 0, angle_to_duty(30));
+        // hanches à 60°
+        ledc_set_duty(LEDC_MODE, 0, angle_to_duty(60));
         ledc_update_duty(LEDC_MODE, 0);
+        ledc_set_duty(LEDC_MODE, 1, angle_to_duty(60));
+        ledc_update_duty(LEDC_MODE, 1);
+        ledc_set_duty(LEDC_MODE, 2, angle_to_duty(60));
+        ledc_update_duty(LEDC_MODE, 2);
+        ledc_set_duty(LEDC_MODE, 3, angle_to_duty(60));
+        ledc_update_duty(LEDC_MODE, 3);
         vTaskDelay(pdMS_TO_TICKS(1000));
-        ledc_set_duty(LEDC_MODE, 0, angle_to_duty(150));
+
+        // hanches à 120°
+        ledc_set_duty(LEDC_MODE, 0, angle_to_duty(120));
         ledc_update_duty(LEDC_MODE, 0);
+        ledc_set_duty(LEDC_MODE, 1, angle_to_duty(120));
+        ledc_update_duty(LEDC_MODE, 1);
+        ledc_set_duty(LEDC_MODE, 2, angle_to_duty(120));
+        ledc_update_duty(LEDC_MODE, 2);
+        ledc_set_duty(LEDC_MODE, 3, angle_to_duty(120));
+        ledc_update_duty(LEDC_MODE, 3);
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
 
