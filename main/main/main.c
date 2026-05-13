@@ -117,11 +117,18 @@ void app_main(void)
     i2c_init();
 
     while (1) {
+        // tous les servos à 50°
         for (int i = 0; i < NUM_SERVOS; i++) {
-            ledc_set_duty(LEDC_MODE, (ledc_channel_t)i, angle_to_duty(servo_start_angles[i]));
+            ledc_set_duty(LEDC_MODE, (ledc_channel_t)i, angle_to_duty(50));
+            ledc_update_duty(LEDC_MODE, (ledc_channel_t)i);
+        }
+        vTaskDelay(pdMS_TO_TICKS(1000));
+
+        // tous les servos à 150°
+        for (int i = 0; i < NUM_SERVOS; i++) {
+            ledc_set_duty(LEDC_MODE, (ledc_channel_t)i, angle_to_duty(150));
             ledc_update_duty(LEDC_MODE, (ledc_channel_t)i);
         }
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
-
 }
