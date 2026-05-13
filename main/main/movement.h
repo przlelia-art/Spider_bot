@@ -63,3 +63,6 @@ static const SpiderFrame dance_seq[] = {
     // le robot se penche sur la gauche
     { { -30,  30, -30,  30,   0,   0,   0,   0 }, 300 },
 };
+
+// puis sur la droite
+    { {  30, -30,  30, -30,   0,   0,   0,   0 }, 300 },
