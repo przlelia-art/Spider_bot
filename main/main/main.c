@@ -103,15 +103,14 @@ void app_main(void)
 
     // initialisation I2C pour l'écran OLED
     i2c_init();
-
+    
     while (1) {
-        // Position A
-        set_servo_angle(0, 105);  // R1 inchangé
-        set_servo_angle(1, 60);   // R2 inversé (60 au lieu de 110)
-
-        // Position B
-        set_servo_angle(0, 55);   // R1 inchangé
-        set_servo_angle(1, 110);  // R2 inversé (110 au lieu de 60) 
-    } 
+        set_servo_angle(2, 60);   // L1
+        set_servo_angle(3, 60);   // L2
+        vTaskDelay(pdMS_TO_TICKS(1000));
+        set_servo_angle(2, 120);  // L1
+        set_servo_angle(3, 120);  // L2
+        vTaskDelay(pdMS_TO_TICKS(1000));
+    }
 
 }
