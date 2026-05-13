@@ -118,17 +118,41 @@ void app_main(void)
 
     while (1) {
         // tous les servos à 50°
-        for (int i = 0; i < NUM_SERVOS; i++) {
-            ledc_set_duty(LEDC_MODE, (ledc_channel_t)i, angle_to_duty(50));
-            ledc_update_duty(LEDC_MODE, (ledc_channel_t)i);
-        }
+        ledc_set_duty(LEDC_MODE, 0, angle_to_duty(50));
+        ledc_update_duty(LEDC_MODE, 0);
+        ledc_set_duty(LEDC_MODE, 1, angle_to_duty(50));
+        ledc_update_duty(LEDC_MODE, 1);
+        ledc_set_duty(LEDC_MODE, 2, angle_to_duty(50));
+        ledc_update_duty(LEDC_MODE, 2);
+        ledc_set_duty(LEDC_MODE, 3, angle_to_duty(50));
+        ledc_update_duty(LEDC_MODE, 3);
+        ledc_set_duty(LEDC_MODE, 4, angle_to_duty(50));
+        ledc_update_duty(LEDC_MODE, 4);
+        ledc_set_duty(LEDC_MODE, 5, angle_to_duty(50));
+        ledc_update_duty(LEDC_MODE, 5);
+        ledc_set_duty(LEDC_MODE, 6, angle_to_duty(50));
+        ledc_update_duty(LEDC_MODE, 6);
+        ledc_set_duty(LEDC_MODE, 7, angle_to_duty(50));
+        ledc_update_duty(LEDC_MODE, 7);
         vTaskDelay(pdMS_TO_TICKS(1000));
 
         // tous les servos à 150°
-        for (int i = 0; i < NUM_SERVOS; i++) {
-            ledc_set_duty(LEDC_MODE, (ledc_channel_t)i, angle_to_duty(150));
-            ledc_update_duty(LEDC_MODE, (ledc_channel_t)i);
-        }
+        ledc_set_duty(LEDC_MODE, 0, angle_to_duty(150));
+        ledc_update_duty(LEDC_MODE, 0);
+        ledc_set_duty(LEDC_MODE, 1, angle_to_duty(150));
+        ledc_update_duty(LEDC_MODE, 1);
+        ledc_set_duty(LEDC_MODE, 2, angle_to_duty(150));
+        ledc_update_duty(LEDC_MODE, 2);
+        ledc_set_duty(LEDC_MODE, 3, angle_to_duty(150));
+        ledc_update_duty(LEDC_MODE, 3);
+        ledc_set_duty(LEDC_MODE, 4, angle_to_duty(150));
+        ledc_update_duty(LEDC_MODE, 4);
+        ledc_set_duty(LEDC_MODE, 5, angle_to_duty(150));
+        ledc_update_duty(LEDC_MODE, 5);
+        ledc_set_duty(LEDC_MODE, 6, angle_to_duty(150));
+        ledc_update_duty(LEDC_MODE, 6);
+        ledc_set_duty(LEDC_MODE, 7, angle_to_duty(150));
+        ledc_update_duty(LEDC_MODE, 7);
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
 }
