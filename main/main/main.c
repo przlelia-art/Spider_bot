@@ -43,6 +43,18 @@ static const int servo_start_angles[NUM_SERVOS] = {
 // angles actuels des servos
 static int servo_angles[NUM_SERVOS];
 
+// noms des servos pour les logs
+static const char *noms[NUM_SERVOS] = {
+    "R1 hanche droite avant",
+    "R2 hanche droite arriere",
+    "L1 hanche gauche avant",
+    "L2 hanche gauche arriere",
+    "R4 jambe droite arriere",
+    "R3 jambe droite avant",
+    "L3 jambe gauche avant",
+    "L4 jambe gauche arriere"
+};
+
 // conversion angle -> duty cycle (durée du pulse PWM)
 uint32_t angle_to_duty(uint32_t angle) {
     uint32_t pulse_us = SERVO_MIN_PULSEWIDTH_US +
@@ -103,14 +115,17 @@ void app_main(void)
 
     // initialisation I2C pour l'écran OLED
     i2c_init();
-    
+
     while (1) {
-        set_servo_angle(2, 60);   // L1
-        set_servo_angle(3, 60);   // L2
-        vTaskDelay(pdMS_TO_TICKS(1000));
-        set_servo_angle(2, 120);  // L1
-        set_servo_angle(3, 120);  // L2
-        vTaskDelay(pdMS_TO_TICKS(1000));
+        for (int i = 0; i < NUM_SERVOS; i++) {
+            ESP_LOGI(TAG, ">>> Servo %d (%s) -> 60 deg", i, noms[i]);
+            set_servo_angle(i, 60);
+            vTaskDelay(pdMS_TO_TICKS(1500));
+        
+            ESP_LOGI(TAG, ">>> Servo %d (%s) -> 120 deg", i, noms[i]);
+            set_servo_angle(i, 120);
+            vTaskDelay(pdMS_TO_TICKS(1500));
     }
+}
 
 }
