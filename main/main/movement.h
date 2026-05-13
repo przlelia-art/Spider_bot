@@ -66,3 +66,6 @@ static const SpiderFrame dance_seq[] = {
 
 // puis sur la droite
     { {  30, -30,  30, -30,   0,   0,   0,   0 }, 300 },
+
+// les jambes montent
+    { {   0,   0,   0,   0, -45,  45, -45,  45 }, 400 },
