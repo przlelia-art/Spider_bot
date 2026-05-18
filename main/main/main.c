@@ -114,7 +114,7 @@ void app_main(void)
 
         // afficher les yeux
         ssd1306_clear_display(oled_hdl, false);
-        ssd1306_display_text_x3(oled_hdl, 0, "o  o", false);
+        ssd1306_display_text_x3(oled_hdl, 0, " o  o", false);
         
     while (1) {
         // étape 1 : hanches à gauche
