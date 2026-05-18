@@ -43,17 +43,6 @@ static const int servo_start_angles[NUM_SERVOS] = {
 // angles actuels des servos
 static int servo_angles[NUM_SERVOS];
 
-// noms des servos pour les logs
-static const char *noms[NUM_SERVOS] = {
-    "R1 hanche droite avant",
-    "R2 hanche droite arriere",
-    "L1 hanche gauche avant",
-    "L2 hanche gauche arriere",
-    "R4 jambe droite arriere",
-    "R3 jambe droite avant",
-    "L3 jambe gauche avant",
-    "L4 jambe gauche arriere"
-};
 
 // conversion angle -> duty cycle (durée du pulse PWM)
 uint32_t angle_to_duty(uint32_t angle) {
