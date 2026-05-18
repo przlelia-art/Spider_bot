@@ -64,18 +64,20 @@ uint32_t angle_to_duty(uint32_t angle) {
 }
 
 // initialisation de l'écran I2C
+i2c_master_bus_handle_t i2c_bus_hdl;
+
 static void i2c_init()
 {
-    int i2c_master_port = I2C_NUM_0; // on définit le port
-    i2c_config_t conf; // création de la config
-    conf.mode = I2C_MODE_MASTER; // ESP32 = maître
-    conf.sda_io_num = I2C_SDA_GPIO; // on définit le pin SDA (données)
-    conf.sda_pullup_en = GPIO_PULLUP_ENABLE; // on stabilise le signal
-    conf.scl_io_num = I2C_SCL_GPIO; // on définit le pin SCL (horloge)
-    conf.scl_pullup_en = GPIO_PULLUP_ENABLE; // pareil que le SDA
-    conf.master.clk_speed = I2C_MASTER_FREQ_HZ; // on définit la vitesse de communication
-    i2c_param_config(i2c_master_port, &conf); // on applique la config
-    i2c_driver_install(i2c_master_port, conf.mode, 0, 0, 0); // on installe le driver I2C
+    // initialisation de l'I2C avec la nouvelle API
+    i2c_master_bus_config_t bus_cfg = {
+        .i2c_port = I2C_NUM_0,          // port I2C 0
+        .sda_io_num = I2C_SDA_GPIO,     // pin SDA
+        .scl_io_num = I2C_SCL_GPIO,     // pin SCL
+        .clk_source = I2C_CLK_SRC_DEFAULT, // horloge par défaut
+        .glitch_ignore_cnt = 7,
+        .flags.enable_internal_pullup = true, // pull-up interne
+    };
+    ESP_ERROR_CHECK(i2c_new_master_bus(&bus_cfg, &i2c_bus_hdl));
 }
 
 void app_main(void)
