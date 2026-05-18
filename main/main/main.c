@@ -37,7 +37,7 @@ static const int servo_start_angles[NUM_SERVOS] = {
     95,  // servo 4 - R4 jambe droite arrière
     120, // servo 5 - R3 jambe droite avant
     90,  // servo 6 - L3 jambe gauche avant
-    90  // servo 7 - L4 jambe gauche arrière
+    150  // servo 7 - L4 jambe gauche arrière
 };
 
 // angles actuels des servos
