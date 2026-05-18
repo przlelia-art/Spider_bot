@@ -4,6 +4,7 @@
 #include "esp_log.h"
 #include "driver/ledc.h"  // driver PWM pour contrôler les servos
 #include "driver/i2c_master.h"
+#include "ssd1306.h"
 #include "servos.h"
 
 static const char *TAG = "spider_bot";
@@ -106,6 +107,14 @@ void app_main(void)
 
     // initialisation I2C pour l'écran OLED
     i2c_init();
+        // initialisation de l'écran OLED
+        ssd1306_config_t oled_cfg = I2C_SSD1306_128x64_CONFIG_DEFAULT;
+        ssd1306_handle_t oled_hdl;
+        ssd1306_init(i2c_bus_hdl, &oled_cfg, &oled_hdl);
+
+        // afficher les yeux
+        ssd1306_clear_display(oled_hdl, false);
+        ssd1306_display_text(oled_hdl, 2, "  O       O  ", false);
 
     while (1) {
         // étape 1 : hanches à gauche
