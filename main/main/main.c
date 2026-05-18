@@ -117,15 +117,29 @@ void app_main(void)
     i2c_init();
 
     while (1) {
-        // tous les servos à 50°
-        ledc_set_duty(LEDC_MODE, 0, angle_to_duty(50));
+        // étape 1 : hanches à gauche
+        ledc_set_duty(LEDC_MODE, 0, angle_to_duty(60));
         ledc_update_duty(LEDC_MODE, 0);
-        ledc_set_duty(LEDC_MODE, 1, angle_to_duty(50));
+        ledc_set_duty(LEDC_MODE, 1, angle_to_duty(60));
         ledc_update_duty(LEDC_MODE, 1);
-        ledc_set_duty(LEDC_MODE, 2, angle_to_duty(50));
+        ledc_set_duty(LEDC_MODE, 2, angle_to_duty(110));
         ledc_update_duty(LEDC_MODE, 2);
-        ledc_set_duty(LEDC_MODE, 3, angle_to_duty(50));
+        ledc_set_duty(LEDC_MODE, 3, angle_to_duty(110));
         ledc_update_duty(LEDC_MODE, 3);
+        vTaskDelay(pdMS_TO_TICKS(1000));
+
+        // étape 2 : hanches à droite
+        ledc_set_duty(LEDC_MODE, 0, angle_to_duty(110));
+        ledc_update_duty(LEDC_MODE, 0);
+        ledc_set_duty(LEDC_MODE, 1, angle_to_duty(110));
+        ledc_update_duty(LEDC_MODE, 1);
+        ledc_set_duty(LEDC_MODE, 2, angle_to_duty(60));
+        ledc_update_duty(LEDC_MODE, 2);
+        ledc_set_duty(LEDC_MODE, 3, angle_to_duty(60));
+        ledc_update_duty(LEDC_MODE, 3);
+        vTaskDelay(pdMS_TO_TICKS(1000));
+
+        // étape 3 : jambes en haut
         ledc_set_duty(LEDC_MODE, 4, angle_to_duty(50));
         ledc_update_duty(LEDC_MODE, 4);
         ledc_set_duty(LEDC_MODE, 5, angle_to_duty(50));
@@ -136,15 +150,7 @@ void app_main(void)
         ledc_update_duty(LEDC_MODE, 7);
         vTaskDelay(pdMS_TO_TICKS(1000));
 
-        // tous les servos à 150°
-        ledc_set_duty(LEDC_MODE, 0, angle_to_duty(150));
-        ledc_update_duty(LEDC_MODE, 0);
-        ledc_set_duty(LEDC_MODE, 1, angle_to_duty(150));
-        ledc_update_duty(LEDC_MODE, 1);
-        ledc_set_duty(LEDC_MODE, 2, angle_to_duty(150));
-        ledc_update_duty(LEDC_MODE, 2);
-        ledc_set_duty(LEDC_MODE, 3, angle_to_duty(150));
-        ledc_update_duty(LEDC_MODE, 3);
+        // étape 4 : jambes en bas
         ledc_set_duty(LEDC_MODE, 4, angle_to_duty(150));
         ledc_update_duty(LEDC_MODE, 4);
         ledc_set_duty(LEDC_MODE, 5, angle_to_duty(150));
@@ -152,6 +158,25 @@ void app_main(void)
         ledc_set_duty(LEDC_MODE, 6, angle_to_duty(150));
         ledc_update_duty(LEDC_MODE, 6);
         ledc_set_duty(LEDC_MODE, 7, angle_to_duty(150));
+        ledc_update_duty(LEDC_MODE, 7);
+        vTaskDelay(pdMS_TO_TICKS(1000));
+
+        // étape 5 : retour position neutre
+        ledc_set_duty(LEDC_MODE, 0, angle_to_duty(servo_start_angles[0]));
+        ledc_update_duty(LEDC_MODE, 0);
+        ledc_set_duty(LEDC_MODE, 1, angle_to_duty(servo_start_angles[1]));
+        ledc_update_duty(LEDC_MODE, 1);
+        ledc_set_duty(LEDC_MODE, 2, angle_to_duty(servo_start_angles[2]));
+        ledc_update_duty(LEDC_MODE, 2);
+        ledc_set_duty(LEDC_MODE, 3, angle_to_duty(servo_start_angles[3]));
+        ledc_update_duty(LEDC_MODE, 3);
+        ledc_set_duty(LEDC_MODE, 4, angle_to_duty(servo_start_angles[4]));
+        ledc_update_duty(LEDC_MODE, 4);
+        ledc_set_duty(LEDC_MODE, 5, angle_to_duty(servo_start_angles[5]));
+        ledc_update_duty(LEDC_MODE, 5);
+        ledc_set_duty(LEDC_MODE, 6, angle_to_duty(servo_start_angles[6]));
+        ledc_update_duty(LEDC_MODE, 6);
+        ledc_set_duty(LEDC_MODE, 7, angle_to_duty(servo_start_angles[7]));
         ledc_update_duty(LEDC_MODE, 7);
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
