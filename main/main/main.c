@@ -126,7 +126,7 @@ void app_main(void)
         ledc_update_duty(LEDC_MODE, 2);
         ledc_set_duty(LEDC_MODE, 3, angle_to_duty(110));
         ledc_update_duty(LEDC_MODE, 3);
-        vTaskDelay(pdMS_TO_TICKS(600));
+        vTaskDelay(pdMS_TO_TICKS(1000));
 
         // étape 2 : hanches à droite
         ledc_set_duty(LEDC_MODE, 0, angle_to_duty(110));
@@ -137,7 +137,7 @@ void app_main(void)
         ledc_update_duty(LEDC_MODE, 2);
         ledc_set_duty(LEDC_MODE, 3, angle_to_duty(70));
         ledc_update_duty(LEDC_MODE, 3);
-        vTaskDelay(pdMS_TO_TICKS(600));
+        vTaskDelay(pdMS_TO_TICKS(1000));
 
         // étape 3 : jambes en haut
         ledc_set_duty(LEDC_MODE, 4, angle_to_duty(60));
@@ -148,7 +148,7 @@ void app_main(void)
         ledc_update_duty(LEDC_MODE, 6);
         ledc_set_duty(LEDC_MODE, 7, angle_to_duty(60));
         ledc_update_duty(LEDC_MODE, 7);
-        vTaskDelay(pdMS_TO_TICKS(600));
+        vTaskDelay(pdMS_TO_TICKS(1000));
 
         // étape 4 : jambes en bas
         ledc_set_duty(LEDC_MODE, 4, angle_to_duty(140));
@@ -159,7 +159,7 @@ void app_main(void)
         ledc_update_duty(LEDC_MODE, 6);
         ledc_set_duty(LEDC_MODE, 7, angle_to_duty(140));
         ledc_update_duty(LEDC_MODE, 7);
-        vTaskDelay(pdMS_TO_TICKS(600));
+        vTaskDelay(pdMS_TO_TICKS(1000));
 
         // étape 5 : retour position neutre
         ledc_set_duty(LEDC_MODE, 0, angle_to_duty(90));
@@ -178,6 +178,6 @@ void app_main(void)
         ledc_update_duty(LEDC_MODE, 6);
         ledc_set_duty(LEDC_MODE, 7, angle_to_duty(150));
         ledc_update_duty(LEDC_MODE, 7);
-        vTaskDelay(pdMS_TO_TICKS(600));
+        vTaskDelay(pdMS_TO_TICKS(1000));
     }
 }
