@@ -112,9 +112,9 @@ void app_main(void)
         ssd1306_handle_t oled_hdl;
         ssd1306_init(i2c_bus_hdl, &oled_cfg, &oled_hdl);
 
-        // afficher les yeux
+        // afficher les yeux grands et remplis
         ssd1306_clear_display(oled_hdl, false);
-        ssd1306_display_text(oled_hdl, 2, "  O       O  ", false);
+        ssd1306_display_text_x3(oled_hdl, 0, " O   O", false);
 
     while (1) {
         // étape 1 : hanches à gauche
