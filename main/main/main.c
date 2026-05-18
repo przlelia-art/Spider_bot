@@ -3,7 +3,7 @@
 #include "freertos/task.h"
 #include "esp_log.h"
 #include "driver/ledc.h"  // driver PWM pour contrôler les servos
-#include "driver/i2c.h"
+#include "driver/i2c_master.h"
 #include "servos.h"
 
 static const char *TAG = "spider_bot";
