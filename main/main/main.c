@@ -32,10 +32,10 @@ static const int servo_gpios[NUM_SERVOS] = {
 static const int servo_start_angles[NUM_SERVOS] = {
     90,  // servo 0 - R1 hanche droite avant
     90,  // servo 1 - R2 hanche droite arrière
-    85,  // servo 2 - L1 hanche gauche avant
-    80,  // servo 3 - L2 hanche gauche arrière
-    95,  // servo 4 - R4 jambe droite arrière
-    120, // servo 5 - R3 jambe droite avant
+    90,  // servo 2 - L1 hanche gauche avant
+    90,  // servo 3 - L2 hanche gauche arrière
+    90,  // servo 4 - R4 jambe droite arrière
+    90, // servo 5 - R3 jambe droite avant
     90,  // servo 6 - L3 jambe gauche avant
     150  // servo 7 - L4 jambe gauche arrière
 };
