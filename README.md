@@ -1,6 +1,7 @@
 # 🕷️ TIC-RBT1 — Spider-Bot Quadrupède
 
-Projet firmware ESP32-S2 — Module TIC-RBT1  
+Projet firmware ESP32-S2 — Module TIC-RBT1
+
 Membres : Maxime Goëffier (goeffi_m), Lélia Perez (perez_l), Alexandre Labarbarie (labarb_a), Rodi Lesur (lesur_l)
 
 Date de rendu : 24 mai 2026
