@@ -39,38 +39,38 @@ Le robot est équipé de 8 servomoteurs MG90S répartis en 4 hanches et 4 jambes
 
 ## 🧰 Matériel utilisé
 
-| Composant | Rôle | Quantité |
-|-----------|------|----------|
-| ESP32-S2 Mini | Microcontrôleur principal | 1 |
-| Servomoteur MG90S | Contrôle des hanches et jambes | 8 |
-| Écran OLED SSD1306 128x64 | Affichage des yeux (I2C) | 1 |
-| Buck converter 5V/3A | Régulation alimentation servos | 1 |
-| Batterie  Alimentation du robot | 1 |
-| Power switch | Interrupteur d'alimentation | 1 |
-| Câbles Dupont | Câblage des composants | — |
-| Châssis imprimé 3D | Structure mécanique du robot | 1 |
+| Composant                      | Rôle                           | Quantité |
+| ------------------------------ | ------------------------------ | -------- |
+| ESP32-S2 Mini                  | Microcontrôleur principal      | 1        |
+| Servomoteur MG90S              | Contrôle des hanches et jambes | 8        |
+| Écran OLED SSD1306 128x64      | Affichage des yeux (I2C)       | 1        |
+| Buck converter 5V/3A           | Régulation alimentation servos | 1        |
+| Batterie Alimentation du robot | 1                              |
+| Power switch                   | Interrupteur d'alimentation    | 1        |
+| Câbles Dupont                  | Câblage des composants         | —        |
+| Châssis imprimé 3D             | Structure mécanique du robot   | 1        |
 
 ---
 
 ## 🔌 Câblage des servos
 
-| Servo | GPIO | Rôle |
-|-------|------|------|
-| 0 | GPIO 1 | R1 - hanche droite avant |
-| 1 | GPIO 2 | R2 - hanche droite arrière |
-| 2 | GPIO 4 | L1 - hanche gauche avant |
-| 3 | GPIO 6 | L2 - hanche gauche arrière |
-| 4 | GPIO 8 | R4 - jambe droite arrière |
-| 5 | GPIO 10 | R3 - jambe droite avant |
-| 6 | GPIO 13 | L3 - jambe gauche avant |
-| 7 | GPIO 14 | L4 - jambe gauche arrière |
+| Servo | GPIO    | Rôle                       |
+| ----- | ------- | -------------------------- |
+| 0     | GPIO 1  | R1 - hanche droite avant   |
+| 1     | GPIO 2  | R2 - hanche droite arrière |
+| 2     | GPIO 4  | L1 - hanche gauche avant   |
+| 3     | GPIO 6  | L2 - hanche gauche arrière |
+| 4     | GPIO 8  | R4 - jambe droite arrière  |
+| 5     | GPIO 10 | R3 - jambe droite avant    |
+| 6     | GPIO 13 | L3 - jambe gauche avant    |
+| 7     | GPIO 14 | L4 - jambe gauche arrière  |
 
 ### Câblage I2C (écran OLED)
 
-| Signal | GPIO |
-|--------|------|
-| SDA | GPIO 33 |
-| SCL | GPIO 35 |
+| Signal | GPIO    |
+| ------ | ------- |
+| SDA    | GPIO 33 |
+| SCL    | GPIO 35 |
 
 ---
 
@@ -78,16 +78,16 @@ Le robot est équipé de 8 servomoteurs MG90S répartis en 4 hanches et 4 jambes
 
 Ces angles correspondent à la position neutre (robot bien debout) de chaque servo. Ils ont été déterminés par calibration physique servo par servo.
 
-| Servo | Rôle | Angle neutre |
-|-------|------|-------------|
-| 0 | R1 hanche droite avant | 90° |
-| 1 | R2 hanche droite arrière | 90° |
-| 2 | L1 hanche gauche avant | 90° |
-| 3 | L2 hanche gauche arrière | 90° |
-| 4 | R4 jambe droite arrière | 90° |
-| 5 | R3 jambe droite avant | 90° |
-| 6 | L3 jambe gauche avant | 90° |
-| 7 | L4 jambe gauche arrière | 150° |
+| Servo | Rôle                     | Angle neutre |
+| ----- | ------------------------ | ------------ |
+| 0     | R1 hanche droite avant   | 90°          |
+| 1     | R2 hanche droite arrière | 90°          |
+| 2     | L1 hanche gauche avant   | 90°          |
+| 3     | L2 hanche gauche arrière | 90°          |
+| 4     | R4 jambe droite arrière  | 90°          |
+| 5     | R3 jambe droite avant    | 90°          |
+| 6     | L3 jambe gauche avant    | 90°          |
+| 7     | L4 jambe gauche arrière  | 150°         |
 
 > ⚠️ **Important** : L4 a un angle neutre de 150° en raison de l'orientation de son servo horn lors du montage physique.
 
@@ -104,7 +104,7 @@ Ces angles correspondent à la position neutre (robot bien debout) de chaque ser
 ### Étape 1 — Activer l'environnement ESP-IDF
 
 ```bash
-source "/home/lelia/.espressif/tools/activate_idf_v6.0.1.sh"
+source "/home/username/.espressif/tools/activate_idf_v6.0.1.sh"
 ```
 
 ### Étape 2 — Cloner le projet
@@ -157,6 +157,7 @@ spider_robot/
 ### Initialisation
 
 Au démarrage, le code effectue dans l'ordre :
+
 1. Initialisation du timer LEDC (50 Hz, 14 bits)
 2. Initialisation des 8 canaux LEDC (un par servo)
 3. Mise en position neutre de tous les servos
