@@ -35,7 +35,7 @@ static const int servo_start_angles[NUM_SERVOS] = {
     90,  // servo 1 - R2 hanche droite arrière
     90,  // servo 2 - L1 hanche gauche avant
     90,  // servo 3 - L2 hanche gauche arrière
-    110,  // servo 4 - R4 jambe droite arrière
+    90,  // servo 4 - R4 jambe droite arrière
     90, // servo 5 - R3 jambe droite avant
     90,  // servo 6 - L3 jambe gauche avant
     150  // servo 7 - L4 jambe gauche arrière
