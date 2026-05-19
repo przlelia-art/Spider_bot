@@ -2,6 +2,7 @@
 
 Projet firmware ESP32-S2 — Module TIC-RBT1  
 Membres : Maxime Goëffier (goeffi_m), Lélia Perez (perez_l), Alexandre Labarbarie (labarb_a), Rodi Lesur (lesur_l)
+
 Date de rendu : 24 mai 2026
 
 ---
@@ -45,7 +46,7 @@ Le robot est équipé de 8 servomoteurs MG90S répartis en 4 hanches et 4 jambes
 | Buck converter 5V/3A | Régulation alimentation servos | 1 |
 | Batterie  Alimentation du robot | 1 |
 | Power switch | Interrupteur d'alimentation | 1 |
-| Protoboard + câbles Dupont | Câblage des composants | — |
+| Câbles Dupont | Câblage des composants | — |
 | Châssis imprimé 3D | Structure mécanique du robot | 1 |
 
 ---
