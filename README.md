@@ -1,8 +1,8 @@
 # 🕷️ TIC-RBT1 — Spider-Bot Quadrupède
 
 Projet firmware ESP32-S2 — Module TIC-RBT1  
-Membres : Lélia Perez (perez_l), [Prénom Nom (login)], [Prénom Nom (login)]  
-Date de rendu : [date]
+Membres : Maxime Goëffier (goeffi_m), Lélia Perez (perez_l), Alexandre Labarbarie (labarb_a), Rodi Lesur (lesur_l)
+Date de rendu : 24 mai 2026
 
 ---
 
@@ -43,7 +43,7 @@ Le robot est équipé de 8 servomoteurs MG90S répartis en 4 hanches et 4 jambes
 | Servomoteur MG90S | Contrôle des hanches et jambes | 8 |
 | Écran OLED SSD1306 128x64 | Affichage des yeux (I2C) | 1 |
 | Buck converter 5V/3A | Régulation alimentation servos | 1 |
-| Batterie LiPo | Alimentation du robot | 1 |
+| Batterie  Alimentation du robot | 1 |
 | Power switch | Interrupteur d'alimentation | 1 |
 | Protoboard + câbles Dupont | Câblage des composants | — |
 | Châssis imprimé 3D | Structure mécanique du robot | 1 |
@@ -132,7 +132,7 @@ idf.py -p /dev/ttyACM0 flash
 idf.py -p /dev/ttyACM0 monitor
 ```
 
-Pour quitter le monitor : **Ctrl+]**
+Pour quitter le monitor : **Ctrl+**
 
 > ⚠️ **Note** : Si le port `/dev/ttyACM0` n'est pas trouvé, débrancher et rebrancher le câble USB-C puis réessayer.
 
@@ -199,7 +199,7 @@ return (pulse_us * 16384) / 20000;
 - **Ancienne API I2C dépréciée** → migration vers `driver/i2c_master.h`
 - **GPIO 1 et 2 ne répondaient plus** → résolu par débranchement/rebranchement USB-C
 - **Servo horns mal positionnés** → remontage physique avec servo à 90° électronique
-- **Alimentation insuffisante via USB-C** → résolu avec les batteries LiPo
+- **Alimentation insuffisante via USB-C** → résolu avec les batteries
 
 ---
 
